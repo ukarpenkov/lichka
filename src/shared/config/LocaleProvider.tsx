@@ -6,6 +6,7 @@ import {
   type Locale,
   type LocaleDictionary,
   dictionaries,
+  getDictionary,
   getSystemLocale,
   SUPPORTED_LOCALES,
 } from './locale';
@@ -25,7 +26,7 @@ interface LocaleContextValue {
 
 const LocaleContext = createContext<LocaleContextValue>({
   locale: 'en',
-  t: dictionaries.en,
+  t: getDictionary('en'),
   setLocale: () => {},
 });
 
@@ -67,7 +68,7 @@ export function LocaleProvider({ children }: { children: React.ReactNode }) {
 
   const value: LocaleContextValue = {
     locale,
-    t: dictionaries[locale],
+    t: getDictionary(locale),
     setLocale,
   };
 

@@ -1,6 +1,14 @@
 import React, { useEffect, useState } from 'react';
 import { Pressable, Platform, type StyleProp, type TextStyle } from 'react-native';
-import { CalendarDays, Clock, Copy, Pencil, Stop, Trash2 } from '../../shared/ui/pixel';
+import {
+  CalendarDays,
+  Clock,
+  Copy,
+  Pencil,
+  Stop,
+  Trash2,
+  type PixelIconComponent,
+} from '../../shared/ui/pixel';
 import { HardMenu, Text, hardMenuStyles } from '../../shared/ui';
 import { useTheme, useLocale } from '../../shared/config';
 
@@ -16,8 +24,6 @@ type MessageContextMenuProps = {
   onSnoozeDay?: () => void;
   onClose: () => void;
 };
-
-type IconComponent = React.ComponentType<{ size?: number; color?: string }>;
 
 /** Ignore presses that arrive from the long-press that opened the menu. */
 const MENU_ARM_MS = 350;
@@ -35,7 +41,7 @@ function MenuItem({
   armed: boolean;
   rippleColor: string;
   pressedColor: string;
-  icon: IconComponent;
+  icon: PixelIconComponent;
   iconColor: string;
   label: string;
   labelStyle?: StyleProp<TextStyle>;

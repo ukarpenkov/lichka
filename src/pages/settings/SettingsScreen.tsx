@@ -80,7 +80,7 @@ function wait(ms: number): Promise<void> {
 
 export function SettingsScreen() {
   const navigation = useNavigation<Nav>();
-  const { colors } = useTheme();
+  const { colors, setTheme } = useTheme();
   const { t, setLocale: setAppLocale, locale } = useLocale();
   const [settings, setSettings] = useState<AppSettings | null>(null);
   const { isGroupDisabled, isActionLoading, run } = useBackupGroupBusy();
@@ -93,6 +93,23 @@ export function SettingsScreen() {
   );
 
   useOnTabVisible(2, () => setSettings(getSettings()), []);
+
+  /** Import writes settings to SQLite; sync the live providers so theme/locale apply immediately. */
+  const applyImportedSettings = useCallback(() => {
+    try {
+      const next = getSettings();
+      setSettings(next);
+      setTheme(next.themePresetId);
+      setAppLocale(
+        SUPPORTED_LOCALES.includes(next.locale as Locale)
+          ? (next.locale as Locale)
+          : 'en',
+      );
+    } catch (e) {
+      // A failed UI refresh must not turn a successful import into an error dialog.
+      console.error('[settings] applyImportedSettings failed:', e);
+    }
+  }, [setAppLocale, setTheme]);
 
   const handleToggle = useCallback(
     (key: 'hapticEnabled' | 'soundEnabled', value: boolean) => {
@@ -199,7 +216,7 @@ export function SettingsScreen() {
         setTimeout(() => {
           setDialog({ title: t.importComplete, message, buttons: [{ text: t.done }] });
         }, DIALOG_CHAIN_MS);
-        setSettings(getSettings());
+        applyImportedSettings();
       } catch (e: unknown) {
         if (e && typeof e === 'object' && 'code' in e && e.code === 'DOCUMENT_PICKER_CANCELED') {
           return;
@@ -213,7 +230,7 @@ export function SettingsScreen() {
         }, DIALOG_CHAIN_MS);
       }
     },
-    [t, setDialog],
+    [t, setDialog, applyImportedSettings],
   );
 
   const performDriveImport = useCallback(
@@ -232,7 +249,7 @@ export function SettingsScreen() {
         setTimeout(() => {
           setDialog({ title: t.restoreComplete, message, buttons: [{ text: t.done }] });
         }, DIALOG_CHAIN_MS);
-        setSettings(getSettings());
+        applyImportedSettings();
       } catch (e: unknown) {
         console.error('[google-drive] performDriveImport failed:', e instanceof Error ? e.message : String(e));
         setTimeout(() => {
@@ -246,7 +263,7 @@ export function SettingsScreen() {
         await RNFS.unlink(backup.path).catch(() => {});
       }
     },
-    [t, setDialog],
+    [t, setDialog, applyImportedSettings],
   );
 
   const handleDriveBackup = useCallback(() => {
