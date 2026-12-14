@@ -24,6 +24,7 @@ object AlarmStorage {
         val isAlarm: Boolean = false,
     )
 
+    @Synchronized
     fun save(
         context: Context,
         messageId: String,
@@ -46,12 +47,28 @@ object AlarmStorage {
         prefs.edit().putString(KEY_ALARMS, toJsonArray(alarms).toString()).apply()
     }
 
+    @Synchronized
     fun remove(context: Context, messageId: String) {
         val prefs = getPrefs(context)
         val alarms = loadAll(context).toMutableList()
         alarms.removeAll { it.messageId == messageId }
         prefs.edit().putString(KEY_ALARMS, toJsonArray(alarms).toString()).apply()
     }
+
+    @Synchronized
+    fun removeChat(context: Context, chatId: String): List<SavedAlarm> {
+        val (removed, kept) = partitionByChat(loadAll(context), chatId)
+        if (removed.isNotEmpty()) {
+            getPrefs(context).edit().putString(KEY_ALARMS, toJsonArray(kept).toString()).apply()
+        }
+        return removed
+    }
+
+    internal fun partitionByChat(alarms: List<SavedAlarm>, chatId: String) =
+        alarms.partition { it.chatId == chatId }
+
+    internal fun isScheduled(alarms: List<SavedAlarm>, chatId: String, messageId: String) =
+        alarms.any { it.chatId == chatId && it.messageId == messageId }
 
     fun loadAll(context: Context): List<SavedAlarm> {
         val json = getPrefs(context).getString(KEY_ALARMS, null) ?: return emptyList()

@@ -52,6 +52,12 @@ export function schedulePeriodic(
   );
 }
 
+export function cancelChatNotifications(chatId: string): void {
+  if (Platform.OS === 'android') {
+    requireNotificationModule().cancelChatNotifications(chatId);
+  }
+}
+
 export function cancelAlarm(messageId: string): void {
   requireNotificationModule().cancelAlarm(messageId);
 }

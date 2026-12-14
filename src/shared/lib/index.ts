@@ -18,6 +18,7 @@ export {
   schedulePeriodic,
   scheduleAlarm,
   cancelAlarm,
+  cancelChatNotifications,
   canScheduleExactAlarms,
   isIgnoringBatteryOptimizations,
   requestIgnoreBatteryOptimizations,

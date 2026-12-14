@@ -16,10 +16,11 @@ import {
 } from '../../shared/ui';
 import { useTheme, useLocale, fabShadow } from '../../shared/config';
 import { hapticTap } from '../../shared/lib';
-import { getChats, deleteChat, type Chat } from '../../entities/chat';
+import { getChats, type Chat } from '../../entities/chat';
 import { getUnreadCounts } from '../../entities/message';
 import type { ChatStackParamList } from '../../app/types';
 import { useOnTabVisible } from '../../app/MainTabsContext';
+import { deleteChatWithEffects } from '../../features/delete-chat';
 import { ChatForm } from '../../widgets/chat-form';
 import { syncScheduledWidgetSnapshot } from '../../features/scheduled-widget';
 import { setChatStackNavigation } from '../../app/mainTabsApi';
@@ -111,7 +112,7 @@ export function ChatListScreen() {
           text: t.delete,
           style: 'destructive',
           onPress: () => {
-            deleteChat(menuChat.id);
+            deleteChatWithEffects(menuChat.id);
             refresh();
           },
         },

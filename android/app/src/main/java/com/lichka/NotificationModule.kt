@@ -70,6 +70,11 @@ class NotificationModule(reactContext: ReactApplicationContext) :
     }
 
     @ReactMethod
+    fun cancelChatNotifications(chatId: String) {
+        AlarmScheduler.cancelChat(reactApplicationContext, chatId)
+    }
+
+    @ReactMethod
     fun scheduleAlarm(
         messageId: String,
         chatId: String,

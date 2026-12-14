@@ -1,6 +1,7 @@
 package com.lichka
 
 import android.app.AlarmManager
+import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
@@ -15,6 +16,7 @@ object AlarmScheduler {
     const val EXTRA_IS_ALARM = "isAlarm"
     const val EXTRA_TRIGGER_TIME = "triggerTime"
 
+    @Synchronized
     fun scheduleReminder(
         context: Context,
         messageId: String,
@@ -33,6 +35,7 @@ object AlarmScheduler {
         AlarmStorage.save(context, messageId, chatId, body, chatTitle, 0, triggerAtMillis)
     }
 
+    @Synchronized
     fun schedulePeriodicFirst(
         context: Context,
         messageId: String,
@@ -55,6 +58,7 @@ object AlarmScheduler {
         )
     }
 
+    @Synchronized
     fun scheduleAlarm(
         context: Context,
         messageId: String,
@@ -79,7 +83,27 @@ object AlarmScheduler {
         AlarmStorage.save(context, messageId, chatId, body, chatTitle, 0, triggerAtMillis, isAlarm = true)
     }
 
+    @Synchronized
     fun cancel(context: Context, messageId: String) {
+        cancelPending(context, messageId)
+        AlarmStorage.remove(context, messageId)
+    }
+
+    @Synchronized
+    fun cancelChat(context: Context, chatId: String) {
+        val manager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+        for (alarm in AlarmStorage.removeChat(context, chatId)) {
+            cancelPending(context, alarm.messageId)
+        }
+        // Fired one-shot reminders have already left AlarmStorage but can still be snoozed.
+        for (entry in manager.activeNotifications) {
+            if (entry.notification.extras?.getString(EXTRA_CHAT_ID) == chatId) {
+                manager.cancel(entry.tag, entry.id)
+            }
+        }
+    }
+
+    private fun cancelPending(context: Context, messageId: String) {
         val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
         val intent = Intent(context, AlarmReceiver::class.java)
         val pendingIntent =
@@ -90,9 +114,9 @@ object AlarmScheduler {
                 PendingIntent.FLAG_NO_CREATE or PendingIntent.FLAG_IMMUTABLE,
             )
         pendingIntent?.let { alarmManager.cancel(it) }
-        AlarmStorage.remove(context, messageId)
     }
 
+    @Synchronized
     fun rescheduleAll(context: Context) {
         val alarms = AlarmStorage.loadAll(context)
         val now = System.currentTimeMillis()

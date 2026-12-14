@@ -21,8 +21,11 @@ class AlarmReceiver : BroadcastReceiver() {
                 handleSnooze(context, messageId, chatId, body, chatTitle, intervalMinutes, isAlarm, triggerTime)
             NotificationHelper.markReadAction ->
                 handleMarkRead(context, messageId, intervalMinutes, isAlarm)
-            else ->
+            else -> synchronized(AlarmScheduler) {
+                // A broadcast may already be queued when the chat is deleted.
+                if (!AlarmStorage.isScheduled(AlarmStorage.loadAll(context), chatId, messageId)) return
                 handleAlarm(context, messageId, chatId, body, chatTitle, intervalMinutes, isAlarm, triggerTime)
+            }
         }
         // Refresh upcoming rows at the existing alarm event, even with no React runtime.
         ScheduledWidgetProvider.refreshData(context)
