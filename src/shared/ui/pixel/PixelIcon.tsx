@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React from 'react';
 import { type StyleProp, type ViewStyle } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 import { icons as pixelSet } from '@iconify-json/streamline-pixel';
@@ -34,16 +34,26 @@ const CUSTOM: Record<string, string[]> = {
   ],
 };
 
-function pathsFor(name: string): string[] {
-  const custom = CUSTOM[name];
-  if (custom) return custom;
-  const icon = pixelSet.icons[name];
-  if (!icon) return [];
+const PATH_RE = /d="([^"]+)"/g;
+const pathsCache = new Map<string, string[]>();
+
+function parsePaths(body: string): string[] {
   const out: string[] = [];
-  const re = /d="([^"]+)"/g;
+  PATH_RE.lastIndex = 0;
   let m: RegExpExecArray | null;
-  while ((m = re.exec(icon.body))) out.push(m[1]);
+  while ((m = PATH_RE.exec(body))) out.push(m[1]);
   return out;
+}
+
+function pathsFor(name: string): string[] {
+  const cached = pathsCache.get(name);
+  if (cached) return cached;
+
+  const custom = CUSTOM[name];
+  const icon = custom ? null : pixelSet.icons[name];
+  const paths = custom ?? (icon ? parsePaths(icon.body) : []);
+  pathsCache.set(name, paths);
+  return paths;
 }
 
 type PixelIconProps = IconProps & {
@@ -52,7 +62,7 @@ type PixelIconProps = IconProps & {
 };
 
 export function PixelIcon({ name, color, size, style }: PixelIconProps) {
-  const paths = useMemo(() => pathsFor(name), [name]);
+  const paths = pathsFor(name);
 
   return (
     <Svg width={size} height={size} viewBox={`0 0 ${VIEW} ${VIEW}`} style={style}>

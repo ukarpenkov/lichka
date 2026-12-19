@@ -19,7 +19,10 @@ jest.mock('../../../shared/config', () => ({
   monoWeight: () => ({ fontFamily: 'monospace' }),
 }));
 
-jest.mock('../../../shared/lib', () => ({ hapticTap: jest.fn() }));
+jest.mock('../../../shared/lib', () => ({
+  hapticTap: jest.fn(),
+  useReduceMotion: () => false,
+}));
 jest.mock('../../../entities/settings', () => ({
   getSettings: () => ({ hapticEnabled: false }),
 }));

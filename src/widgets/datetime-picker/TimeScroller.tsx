@@ -6,9 +6,9 @@ import {
   StyleSheet,
   type NativeSyntheticEvent,
   type NativeScrollEvent,
-  AccessibilityInfo,
 } from 'react-native';
 import { monoWeight } from '../../shared/config';
+import { useReduceMotion } from '../../shared/lib';
 import { Text } from '../../shared/ui';
 
 const ITEM_HEIGHT = 46;
@@ -41,18 +41,9 @@ export function TimeScroller({
   const minListRef = useRef<FlatList<number>>(null);
   const lastHourValue = useRef(hour);
   const lastMinValue = useRef(minute);
-  const [reduceMotion, setReduceMotion] = useState(false);
+  const reduceMotion = useReduceMotion();
   const [centerHourIdx, setCenterHourIdx] = useState<number | null>(null);
   const [centerMinIdx, setCenterMinIdx] = useState<number | null>(null);
-
-  useEffect(() => {
-    AccessibilityInfo.isReduceMotionEnabled().then(setReduceMotion);
-    const sub = AccessibilityInfo.addEventListener(
-      'reduceMotionChanged',
-      (v) => setReduceMotion(v),
-    );
-    return () => sub.remove();
-  }, []);
 
   const HOUR_COUNT = 24;
   const MIN_COUNT = 60;

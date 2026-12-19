@@ -1,5 +1,5 @@
-import React, { useCallback, useEffect, useMemo, useRef } from 'react';
-import { StyleSheet, View, AccessibilityInfo, Platform } from 'react-native';
+import React, { useCallback, useMemo } from 'react';
+import { StyleSheet, View, Platform } from 'react-native';
 import { Pressable as GesturePressable } from 'react-native-gesture-handler';
 import Animated, { FadeIn } from 'react-native-reanimated';
 import { useTheme, useLocale, formatTime, spacing } from '../../shared/config';
@@ -8,7 +8,7 @@ import { Text, AlarmClockIcon, LinkifiedText } from '../../shared/ui';
 import { VoiceMessage } from '../../widgets/voice-message';
 import { ImageMessage } from '../../widgets/image-message';
 import { Checklist } from '../../features/message-checklist';
-import { hapticLongPress } from '../../shared/lib';
+import { hapticLongPress, useReduceMotion } from '../../shared/lib';
 import { getSettings } from '../../entities/settings';
 import type { Message, MessageType } from '../../entities/message';
 
@@ -27,24 +27,18 @@ export function formatLogTime(iso: string): string {
   return `[${formatTime(iso)}]`;
 }
 
-function isVoiceMessage(message: Message): boolean {
-  if (!message.payload) return false;
+function classifyMessageMedia(message: Message): { isVoice: boolean; isImage: boolean } {
+  const isImageType = message.type === 'image';
+  if (!message.payload) return { isVoice: false, isImage: isImageType };
   try {
     const parsed = JSON.parse(message.payload);
-    return typeof parsed.uri === 'string' && parsed.uri.includes('voice');
+    const uri = typeof parsed.uri === 'string' ? parsed.uri : '';
+    return {
+      isVoice: uri.includes('voice'),
+      isImage: isImageType || uri.includes('images'),
+    };
   } catch {
-    return false;
-  }
-}
-
-function isImageMessage(message: Message): boolean {
-  if (message.type === 'image') return true;
-  if (!message.payload) return false;
-  try {
-    const parsed = JSON.parse(message.payload);
-    return typeof parsed.uri === 'string' && parsed.uri.includes('images');
-  } catch {
-    return false;
+    return { isVoice: false, isImage: isImageType };
   }
 }
 
@@ -59,7 +53,7 @@ const TYPE_ICON: Record<Exclude<MessageType, 'simple'>, PixelIconComponent | nul
  * Terminal log line — replaces MessageBubble.
  * Pattern: [HH:MM]  [icon?]  text…
  */
-export function MessageLine({
+export const MessageLine = React.memo(function MessageLine({
   message,
   highlighted,
   animateEnter = true,
@@ -69,21 +63,10 @@ export function MessageLine({
 }: MessageLineProps) {
   const { colors } = useTheme();
   const { t } = useLocale();
-  const reduceMotionRef = useRef(false);
-
-  useEffect(() => {
-    AccessibilityInfo.isReduceMotionEnabled().then((enabled) => {
-      reduceMotionRef.current = enabled;
-    });
-    const sub = AccessibilityInfo.addEventListener('reduceMotionChanged', (enabled) => {
-      reduceMotionRef.current = enabled;
-    });
-    return () => sub.remove();
-  }, []);
+  const reduceMotion = useReduceMotion();
 
   const isEdited = message.updatedAt > message.createdAt;
-  const isVoice = useMemo(() => isVoiceMessage(message), [message]);
-  const isImage = useMemo(() => isImageMessage(message), [message]);
+  const { isVoice, isImage } = useMemo(() => classifyMessageMedia(message), [message]);
   const TypeIcon =
     message.type === 'simple'
       ? null
@@ -103,11 +86,11 @@ export function MessageLine({
               : undefined;
 
   const handleLongPress = useCallback(() => {
-    if (!reduceMotionRef.current && getSettings().hapticEnabled) {
+    if (!reduceMotion && getSettings().hapticEnabled) {
       hapticLongPress();
     }
     onLongPress(message);
-  }, [message, onLongPress]);
+  }, [message, onLongPress, reduceMotion]);
 
   const accessibilityLabel = [
     formatLogTime(message.createdAt),
@@ -185,7 +168,7 @@ export function MessageLine({
       </GesturePressable>
     </Animated.View>
   );
-}
+});
 
 const styles = StyleSheet.create({
   row: {

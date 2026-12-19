@@ -5,7 +5,6 @@ import {
   Pressable,
   StyleSheet,
   Dimensions,
-  AccessibilityInfo,
 } from 'react-native';
 import {
   GestureDetector,
@@ -28,7 +27,7 @@ import {
   monoWeight,
 } from '../../shared/config';
 import { Text } from '../../shared/ui';
-import { hapticTap } from '../../shared/lib';
+import { hapticTap, useReduceMotion } from '../../shared/lib';
 import { getSettings } from '../../entities/settings';
 import { Bezel } from './Bezel';
 import { TimeScroller } from './TimeScroller';
@@ -99,7 +98,7 @@ export function DateTimePicker({ visible, value, onConfirm, onCancel }: Props) {
   const monthFull = useMemo(() => getFullMonthNames(locale), [locale]);
 
   const savedValue = useRef<Date>(value);
-  const reduceMotionRef = useRef(false);
+  const reduceMotion = useReduceMotion();
 
   const [year, setYear] = useState(value.getFullYear());
   const [month, setMonth] = useState(value.getMonth());
@@ -133,21 +132,11 @@ export function DateTimePicker({ visible, value, onConfirm, onCancel }: Props) {
   const lastMonthIdx = useSharedValue(0);
   const dayCountSV = useSharedValue(dayCount);
 
-  useEffect(() => {
-    AccessibilityInfo.isReduceMotionEnabled().then((v) => {
-      reduceMotionRef.current = v;
-    });
-    const sub = AccessibilityInfo.addEventListener('reduceMotionChanged', (v) => {
-      reduceMotionRef.current = v;
-    });
-    return () => sub.remove();
-  }, []);
-
   const triggerHaptic = useCallback(() => {
-    if (reduceMotionRef.current) return;
+    if (reduceMotion) return;
     if (!getSettings().hapticEnabled) return;
     hapticTap();
-  }, []);
+  }, [reduceMotion]);
 
   const cx = GEO.cx;
   const dividerRadius = (GEO.month.inner + GEO.day.outer) / 2;

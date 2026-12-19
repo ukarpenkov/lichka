@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { View, Pressable, StyleSheet, AccessibilityInfo, Linking, Image, type TextInput } from 'react-native';
+import { View, Pressable, StyleSheet, Linking, Image, type TextInput } from 'react-native';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 import Animated, {
   useSharedValue,
@@ -29,6 +29,7 @@ import {
   generateId,
   pickAndCompressImage,
   saveImage,
+  useReduceMotion,
 } from '../../shared/lib';
 import { DateTimePicker } from '../datetime-picker';
 import { PeriodPicker } from '../period-picker';
@@ -80,20 +81,10 @@ export function MessageComposer({
   const { isRecording, durationMs, startRecording, stopRecording, cancelRecording } =
     useVoiceRecorder();
 
-  const reduceMotionRef = useRef(false);
+  const reduceMotion = useReduceMotion();
   const appliedDraftNonceRef = useRef<number | undefined>(undefined);
   const appliedFocusNonceRef = useRef<number | undefined>(undefined);
   const inputRef = useRef<TextInput>(null);
-
-  useEffect(() => {
-    AccessibilityInfo.isReduceMotionEnabled().then((enabled) => {
-      reduceMotionRef.current = enabled;
-    });
-    const sub = AccessibilityInfo.addEventListener('reduceMotionChanged', (enabled) => {
-      reduceMotionRef.current = enabled;
-    });
-    return () => sub.remove();
-  }, []);
 
   // Recording indicator animations
   const dotScale = useSharedValue(1);
@@ -108,14 +99,14 @@ export function MessageComposer({
   }));
 
   const triggerHapticSuccess = useCallback(() => {
-    if (reduceMotionRef.current) return;
+    if (reduceMotion) return;
     hapticSuccess();
-  }, []);
+  }, [reduceMotion]);
 
   const triggerHapticLongPress = useCallback(() => {
-    if (reduceMotionRef.current) return;
+    if (reduceMotion) return;
     hapticLongPress();
-  }, []);
+  }, [reduceMotion]);
 
   const triggerSendSound = useCallback(() => {
     if (!getSettings().soundEnabled) return;

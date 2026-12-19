@@ -10,7 +10,8 @@ export {
   AVATARS_DIR,
   VOICE_DIR,
   IMAGES_DIR,
-} from './mediaPath';export { cleanupOrphanMedia } from './cleanupMedia';
+} from './mediaPath';
+export { cleanupOrphanMedia } from './cleanupMedia';
 export { generateId } from './generateId';
 export {
   registerNotificationChannels,
@@ -70,6 +71,7 @@ export {
   type MessageTextSegment,
 } from './messageLinks';
 export { useMessageSearch } from './useMessageSearch';
+export { useReduceMotion } from './useReduceMotion';
 export { useAndroidBackgroundEffect } from './useAndroidBackgroundEffect';
 export {
   registerAppNavigation,

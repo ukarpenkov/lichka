@@ -4,7 +4,6 @@ import {
   StatusBar,
   StyleSheet,
   useWindowDimensions,
-  AccessibilityInfo,
 } from 'react-native';
 import { Gesture, GestureDetector, GestureHandlerRootView } from 'react-native-gesture-handler';
 import Animated, {
@@ -18,6 +17,7 @@ import Animated, {
 import { X } from '../../shared/ui/pixel';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme } from '../../shared/config';
+import { useReduceMotion } from '../../shared/lib';
 
 import type { ImageViewerData } from './useImageViewer';
 import {
@@ -113,20 +113,12 @@ export function ImageViewer({ visible, data, onClose, openKey = 0 }: ImageViewer
   const insets = useSafeAreaInsets();
   const { width: screenWidth, height: screenHeight } = useWindowDimensions();
 
-  const [reduceMotion, setReduceMotion] = useState(false);
+  const reduceMotion = useReduceMotion();
   const [internalVisible, setInternalVisible] = useState(false);
   const [isClosing, setIsClosing] = useState(false);
   const isClosingRef = useRef(false);
   const visibleRef = useRef(visible);
   visibleRef.current = visible;
-
-  useEffect(() => {
-    AccessibilityInfo.isReduceMotionEnabled().then(setReduceMotion);
-    const sub = AccessibilityInfo.addEventListener('reduceMotionChanged', (enabled) =>
-      setReduceMotion(enabled),
-    );
-    return () => sub.remove();
-  }, []);
 
   const scale = useSharedValue(1);
   const imageTranslateX = useSharedValue(0);

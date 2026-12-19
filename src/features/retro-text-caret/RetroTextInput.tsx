@@ -6,7 +6,6 @@ import React, {
   useState,
 } from 'react';
 import {
-  AccessibilityInfo,
   Platform,
   StyleSheet,
   Text,
@@ -18,6 +17,7 @@ import {
   type TextStyle,
   type ViewStyle,
 } from 'react-native';
+import { useReduceMotion } from '../../shared/lib';
 
 const BLINK_INTERVAL_MS = 500;
 const CARET_WIDTH = 10;
@@ -83,7 +83,7 @@ export const RetroTextInput = forwardRef<TextInput, RetroTextInputProps>(
     const [uncontrolledText, setUncontrolledText] = useState(defaultValue);
     const text = isControlled ? value : uncontrolledText;
     const [focused, setFocused] = useState(false);
-    const [reduceMotion, setReduceMotion] = useState(false);
+    const reduceMotion = useReduceMotion();
     const [blinkVisible, setBlinkVisible] = useState(true);
     const [internalSelection, setInternalSelection] = useState<Selection>({
       start: text.length,
@@ -156,26 +156,6 @@ export const RetroTextInput = forwardRef<TextInput, RetroTextInputProps>(
     const selection = clampSelection(requestedSelection, text.length);
     const hasCollapsedSelection = selection.start === selection.end;
     const measuredPrefix = text.slice(0, selection.start) + ZERO_WIDTH_MARKER;
-
-    useEffect(() => {
-      let mounted = true;
-
-      AccessibilityInfo.isReduceMotionEnabled().then(enabled => {
-        if (mounted && enabled) {
-          setReduceMotion(true);
-        }
-      });
-
-      const subscription = AccessibilityInfo.addEventListener(
-        'reduceMotionChanged',
-        setReduceMotion,
-      );
-
-      return () => {
-        mounted = false;
-        subscription.remove();
-      };
-    }, []);
 
     useEffect(() => {
       setInternalSelection(current => clampSelection(current, text.length));

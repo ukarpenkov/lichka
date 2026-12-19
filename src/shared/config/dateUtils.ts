@@ -1,5 +1,22 @@
 import { getLocaleBundle, type Locale, type LocaleDictionary } from './locale';
 
+/** Reuse Intl formatters — constructing them per row render is expensive on Hermes. */
+const dateFormatters = new Map<string, Intl.DateTimeFormat>();
+
+function formatLocaleDate(
+  date: Date,
+  localeTag: string,
+  options: Intl.DateTimeFormatOptions,
+): string {
+  const key = `${localeTag}|${JSON.stringify(options)}`;
+  let formatter = dateFormatters.get(key);
+  if (!formatter) {
+    formatter = new Intl.DateTimeFormat(localeTag, options);
+    dateFormatters.set(key, formatter);
+  }
+  return formatter.format(date);
+}
+
 /** Get short month labels for the current locale */
 export function getMonthLabels(locale: Locale): string[] {
   return getLocaleBundle(locale).monthsShort;
@@ -113,10 +130,7 @@ export function formatRelativeDate(iso: string, locale: Locale, t: LocaleDiction
   if (isTomorrow(d, now)) return t.tomorrow;
 
   const { localeTag } = getLocaleBundle(locale).date;
-  return d.toLocaleDateString(localeTag, {
-    day: 'numeric',
-    month: 'long',
-  });
+  return formatLocaleDate(d, localeTag, { day: 'numeric', month: 'long' });
 }
 
 /**
@@ -145,12 +159,7 @@ export function formatScheduledWhen(
   if (isTomorrow(date, now)) return `${t.tomorrow} ${time}`;
 
   const { localeTag } = getLocaleBundle(locale).date;
-  return (
-    date.toLocaleDateString(localeTag, {
-      day: 'numeric',
-      month: 'short',
-    }) + ` ${time}`
-  );
+  return formatLocaleDate(date, localeTag, { day: 'numeric', month: 'short' }) + ` ${time}`;
 }
 
 /**
