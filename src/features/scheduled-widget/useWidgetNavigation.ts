@@ -6,7 +6,7 @@ import {
   getInitialWidgetMessageId,
   consumeInitialWidgetOpen,
 } from '../../shared/lib/scheduledWidget';
-import { openScheduledTab, setNavigationReady } from '../../shared/lib/appNavigationPort';
+import { openScheduledTab, setNavigationReady } from '../../shared/navigation';
 
 const OPEN_TARGET_SCHEDULED = 'scheduled';
 

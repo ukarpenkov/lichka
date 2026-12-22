@@ -5,8 +5,7 @@
  * кастомный SwipeablePager.
  */
 
-import type { ChatRoomMode } from './types';
-import { registerAppNavigation } from '../shared/lib/appNavigationPort';
+import type { ChatRoomParams, NavigateToChatOptions } from './types';
 
 /** Scheduled tab index in SwipeablePager (Chats=0, Scheduled=1, Settings=2). */
 export const SCHEDULED_TAB_INDEX = 1;
@@ -17,16 +16,6 @@ export type MainTabsApi = {
 };
 
 let api: MainTabsApi | null = null;
-
-export type NavigateToChatOptions = {
-  mode?: ChatRoomMode;
-  shareText?: string;
-  shareImageUri?: string;
-  shareImageWidth?: number;
-  shareImageHeight?: number;
-  /** Open the composer and request keyboard focus (launcher shortcut). */
-  composerFocus?: boolean;
-};
 
 type PendingChat = {
   chatId: string;
@@ -48,19 +37,6 @@ let scheduledFocusListener: ScheduledFocusListener | null = null;
 let pendingOpenScheduledTab = false;
 
 /** Навигация вложенного стека чатов, устанавливается из ChatListScreen. */
-type ChatRoomParams = {
-  chatId: string;
-  messageId?: string;
-  focusNonce?: number;
-  mode?: ChatRoomMode;
-  shareText?: string;
-  shareImageUri?: string;
-  shareImageWidth?: number;
-  shareImageHeight?: number;
-  shareNonce?: number;
-  composerFocusNonce?: number;
-};
-
 type ChatStackNav = {
   navigate: (name: 'ChatRoom', params: ChatRoomParams) => void;
   getCurrentRoute?: () => { name: string; params?: { chatId?: string; messageId?: string } } | undefined;
@@ -255,10 +231,3 @@ export function __resetMainTabsApiForTests() {
   pendingShareReveal = false;
   pendingSharePop = false;
 }
-
-registerAppNavigation({
-  setNavigationReady,
-  navigateToChat,
-  revealChatListForShare,
-  openScheduledTab,
-});

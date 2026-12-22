@@ -57,8 +57,10 @@ import {
 } from '../../features';
 import { ChatForm } from '../../widgets/chat-form';
 import { MessageComposer } from '../../widgets/message-composer';
-import type { ChatStackParamList } from '../../app/types';
-import { navigateToScheduled } from '../../app/mainTabsApi';
+import {
+  navigateToScheduled,
+  type ChatStackParamList,
+} from '../../shared/navigation';
 
 import { ChatHeader } from './ChatHeader';
 import { MessageLine } from './MessageLine';

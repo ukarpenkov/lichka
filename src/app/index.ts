@@ -1,2 +1,2 @@
 export { AppNavigator } from './AppNavigator';
-export type { ChatStackParamList } from './types';
+export type { ChatStackParamList } from '../shared/navigation';

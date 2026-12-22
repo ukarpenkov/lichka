@@ -18,7 +18,7 @@ import {
   setScheduledFocusListener,
   __resetMainTabsApiForTests,
   SCHEDULED_TAB_INDEX,
-} from '../../../app/mainTabsApi';
+} from '../../../shared/navigation';
 import { handleWidgetOpen, useWidgetNavigation } from '../useWidgetNavigation';
 
 const getInitialOpenTarget = getInitialWidgetOpenTarget as jest.MockedFunction<

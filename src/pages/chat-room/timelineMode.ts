@@ -1,4 +1,4 @@
-import type { ChatRoomMode } from '../../app/types';
+import type { ChatRoomMode } from '../../shared/navigation';
 
 export type TimelineMode = 'history' | 'future';
 

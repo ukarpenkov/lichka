@@ -15,7 +15,7 @@ import {
   setMainTabsApi,
   setChatStackNavigation,
   __resetMainTabsApiForTests,
-} from '../../../app/mainTabsApi';
+} from '../../../shared/navigation';
 import { getShareDraft, __resetSharePickStoreForTests } from '../sharePickStore';
 import { useShareNavigation } from '../useShareNavigation';
 

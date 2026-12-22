@@ -1,13 +1,16 @@
 import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
-import { View, FlatList, TextInput, StyleSheet, Platform } from 'react-native';
-import Animated, { FadeOut, SlideInDown } from 'react-native-reanimated';
+import { FlatList, Platform, StyleSheet, type TextInput } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { X } from '../../shared/ui/pixel';
 
-import { Text, KeyboardAwareView, IconButton, HighlightedBody, AnimatedPressable } from '../../shared/ui';
-import { useTheme, useLocale, formatTime, spacing, radii, listRow } from '../../shared/config';
+import { Text, HighlightedBody } from '../../shared/ui';
+import { useLocale, formatTime } from '../../shared/config';
 import { useMessageSearch } from '../../shared/lib';
 import { type SearchResult } from '../../entities/message';
+import {
+  SearchEmptyResult,
+  SearchOverlayLayout,
+  SearchResultPressable,
+} from '../../widgets/message-search';
 import { DateSeparator } from './DateSeparator';
 
 type Props = {
@@ -54,7 +57,6 @@ function toLocalDayKey(iso: string): string {
 }
 
 export function SearchOverlay({ chatId, onClose, onSelect }: Props) {
-  const { colors } = useTheme();
   const { t } = useLocale();
   const insets = useSafeAreaInsets();
   const [query, setQuery] = useState('');
@@ -76,113 +78,47 @@ export function SearchOverlay({ chatId, onClose, onSelect }: Props) {
   );
 
   return (
-    <Animated.View
-      entering={SlideInDown.duration(200).springify().damping(20).stiffness(200)}
-      exiting={FadeOut.duration(150)}
-      style={[
-        styles.container,
-        { backgroundColor: colors.canvas, paddingTop: insets.top },
-      ]}>
-      <KeyboardAwareView style={styles.keyboardArea}>
-        <View style={styles.inputRow}>
-          <TextInput
-            ref={inputRef}
-            value={query}
-            onChangeText={setQuery}
-            placeholder={t.searchInChat}
-            placeholderTextColor={colors.mutedSoft}
-            style={[
-              styles.input,
-              {
-                color: colors.ink,
-                backgroundColor: colors.surfaceSoft,
-              },
-            ]}
-            textAlignVertical="center"
-            returnKeyType="search"
-            autoCorrect={false}
-          />
-          <IconButton icon={X} size={24} onPress={onClose} />
-        </View>
-
-        <FlatList
-          data={listItems}
-          keyExtractor={(item) => item.key}
-          renderItem={({ item }) => {
-            if (item.kind === 'date') {
-              return <DateSeparator date={item.date} />;
-            }
-            const result = item.result;
-            return (
-              <AnimatedPressable
-                scaleTo={1}
-                pressStyle={{ backgroundColor: colors.surfaceSoft }}
-                style={styles.resultItem}
-                onPress={() => handleSelect(result)}
-                {...(Platform.OS === 'android'
-                  ? { android_ripple: { color: colors.surfaceSoft } }
-                  : {})}>
-                <HighlightedBody text={result.highlighted} />
-                <Text variant="body-sm" tone="mutedSoft" style={styles.resultTime}>
-                  {formatTime(result.created_at)}
-                </Text>
-              </AnimatedPressable>
-            );
-          }}
-          ListEmptyComponent={
-            query.trim() ? (
-              <View style={styles.emptyResult}>
-                <Text variant="body-sm" tone="muted">
-                  {t.nothingFound}
-                </Text>
-              </View>
-            ) : null
+    <SearchOverlayLayout
+      value={query}
+      onChangeText={setQuery}
+      placeholder={t.searchInChat}
+      onClose={onClose}
+      inputRef={inputRef}
+      inputStyle={styles.inputFont}
+      paddingTop={insets.top}
+      zIndex={40}
+      elevation={40}>
+      <FlatList
+        data={listItems}
+        keyExtractor={(item) => item.key}
+        renderItem={({ item }) => {
+          if (item.kind === 'date') {
+            return <DateSeparator date={item.date} />;
           }
-          keyboardShouldPersistTaps="handled"
-        />
-      </KeyboardAwareView>
-    </Animated.View>
+          const result = item.result;
+          return (
+            <SearchResultPressable onPress={() => handleSelect(result)}>
+              <HighlightedBody text={result.highlighted} />
+              <Text variant="body-sm" tone="mutedSoft" style={styles.resultTime}>
+                {formatTime(result.created_at)}
+              </Text>
+            </SearchResultPressable>
+          );
+        }}
+        ListEmptyComponent={
+          query.trim() ? <SearchEmptyResult label={t.nothingFound} /> : null
+        }
+        keyboardShouldPersistTaps="handled"
+      />
+    </SearchOverlayLayout>
   );
 }
 
 const styles = StyleSheet.create({
-  keyboardArea: { flex: 1 },
-  container: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0,
-    // ChatRoom's header uses zIndex/elevation 30; the search input must cover it.
-    zIndex: 40,
-    elevation: 40,
-  },
-  inputRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    height: 56,
-    paddingHorizontal: spacing.gutter,
-    gap: 8,
-  },
-  input: {
-    flex: 1,
-    height: 40,
-    borderRadius: radii.md,
-    paddingHorizontal: 12,
-    paddingVertical: 0,
-    fontSize: 16,
+  inputFont: {
     fontFamily: Platform.OS === 'android' ? 'sans-serif' : undefined,
-    ...(Platform.OS === 'android' ? { includeFontPadding: false } : {}),
-  },
-  resultItem: {
-    paddingHorizontal: listRow.chat.paddingHorizontal,
-    paddingVertical: listRow.chat.paddingVertical,
   },
   resultTime: {
     marginTop: 2,
-  },
-  emptyResult: {
-    paddingTop: 40,
-    alignItems: 'center',
   },
 });

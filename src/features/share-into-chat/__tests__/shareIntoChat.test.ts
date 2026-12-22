@@ -1,9 +1,9 @@
-jest.mock('../../../shared/lib/appNavigationPort', () => ({
+jest.mock('../../../shared/navigation', () => ({
   navigateToChat: jest.fn(),
   revealChatListForShare: jest.fn(),
 }));
 
-import { navigateToChat, revealChatListForShare } from '../../../shared/lib/appNavigationPort';
+import { navigateToChat, revealChatListForShare } from '../../../shared/navigation';
 import {
   beginSharePick,
   cancelSharePick,

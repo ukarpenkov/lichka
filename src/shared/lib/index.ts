@@ -73,12 +73,3 @@ export {
 export { useMessageSearch } from './useMessageSearch';
 export { useReduceMotion } from './useReduceMotion';
 export { useAndroidBackgroundEffect } from './useAndroidBackgroundEffect';
-export {
-  registerAppNavigation,
-  setNavigationReady,
-  navigateToChat,
-  revealChatListForShare,
-  openScheduledTab,
-  type AppNavigationOptions,
-  type AppNavigationPort,
-} from './appNavigationPort';

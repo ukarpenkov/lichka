@@ -14,7 +14,7 @@ import {
   setMainTabsApi,
   setChatStackNavigation,
   __resetMainTabsApiForTests,
-} from '../../../app/mainTabsApi';
+} from '../../../shared/navigation';
 import {
   handleLauncherShortcut,
   useLauncherShortcut,

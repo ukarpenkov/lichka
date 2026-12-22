@@ -5,3 +5,8 @@ export { DateTimePicker } from './datetime-picker';
 export { PeriodPicker } from './period-picker';
 export { VoiceMessage } from './voice-message';
 export { ImageMessage } from './image-message';
+export {
+  SearchOverlayLayout,
+  SearchResultPressable,
+  SearchEmptyResult,
+} from './message-search';

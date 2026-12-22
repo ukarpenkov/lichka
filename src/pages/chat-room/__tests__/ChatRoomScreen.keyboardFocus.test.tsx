@@ -186,7 +186,7 @@ jest.mock('../../../widgets/message-composer', () => {
   };
 });
 
-jest.mock('../../../app/mainTabsApi', () => ({
+jest.mock('../../../shared/navigation', () => ({
   navigateToScheduled: jest.fn(),
 }));
 

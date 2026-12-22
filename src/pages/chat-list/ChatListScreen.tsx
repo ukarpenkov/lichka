@@ -18,12 +18,14 @@ import { useTheme, useLocale, fabShadow } from '../../shared/config';
 import { hapticTap } from '../../shared/lib';
 import { getChats, type Chat } from '../../entities/chat';
 import { getUnreadCounts } from '../../entities/message';
-import type { ChatStackParamList } from '../../app/types';
-import { useOnTabVisible } from '../../app/MainTabsContext';
+import {
+  useOnTabVisible,
+  setChatStackNavigation,
+  type ChatStackParamList,
+} from '../../shared/navigation';
 import { deleteChatWithEffects } from '../../features/delete-chat';
 import { ChatForm } from '../../widgets/chat-form';
 import { syncScheduledWidgetSnapshot } from '../../features/scheduled-widget';
-import { setChatStackNavigation } from '../../app/mainTabsApi';
 import {
   useSharePick,
   completeSharePick,

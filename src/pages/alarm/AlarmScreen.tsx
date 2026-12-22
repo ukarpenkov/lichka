@@ -18,7 +18,7 @@ import { Screen, Text, AlarmClockIcon, AnimatedPressable } from '../../shared/ui
 import { useTheme, formatTimeOfDay } from '../../shared/config';
 import { fonts, spacing, fixedColors } from '../../shared/config/tokens';
 import { hapticTap, hapticSuccess } from '../../shared/lib';
-import type { RootStackParamList } from '../../app/types';
+import type { RootStackParamList } from '../../shared/navigation';
 
 type AlarmRouteProp = RouteProp<RootStackParamList, 'Alarm'>;
 

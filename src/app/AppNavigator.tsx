@@ -29,12 +29,16 @@ import { useLauncherShortcut } from '../features/launcher-shortcut';
 import { SPRING_SNAP } from '../shared/lib/animations';
 
 import { SwipeablePager, PagerTabBar } from './SwipeablePager';
-import { MainTabsProvider, useMainTabs } from './MainTabsContext';
 import {
+  MainTabsProvider,
+  useMainTabs,
   setMainTabsApi,
   setNavigationReady,
   popChatStackToTop,
-} from './mainTabsApi';
+  type RootStackParamList,
+  type ChatStackParamList,
+  type SettingsStackParamList,
+} from '../shared/navigation';
 
 /** Metro inline-requires delay this module until a binding is read. */
 function loadMainTabsApi(): void {
@@ -44,12 +48,6 @@ function loadMainTabsApi(): void {
 }
 
 loadMainTabsApi();
-
-import type {
-  RootStackParamList,
-  ChatStackParamList,
-  SettingsStackParamList,
-} from './types';
 
 // --- Navigators ---
 

@@ -6,7 +6,7 @@ import {
   getInitialMessageId,
   consumeInitialChatId,
 } from '../../shared/lib/notificationChannels';
-import { setNavigationReady, navigateToChat } from '../../shared/lib/appNavigationPort';
+import { setNavigationReady, navigateToChat } from '../../shared/navigation';
 
 export function useNotificationNavigation() {
   useEffect(() => {

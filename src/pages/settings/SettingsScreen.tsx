@@ -18,10 +18,12 @@ import {
   type ZipImportResult,
   type DriveBackupDownload,
 } from '../../features';
-import { useOnTabVisible } from '../../app/MainTabsContext';
+import {
+  useOnTabVisible,
+  type SettingsStackParamList,
+} from '../../shared/navigation';
 import DocumentPicker from 'react-native-document-picker';
 import RNFS from 'react-native-fs';
-import type { SettingsStackParamList } from '../../app/types';
 
 import { SettingsRow } from './SettingsRow';
 

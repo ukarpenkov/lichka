@@ -11,14 +11,15 @@ import {
 import { getChatById } from '../../entities/chat';
 import { deleteMessageWithEffects } from '../../features/delete-message';
 import { syncScheduledWidgetSnapshot } from '../../features/scheduled-widget';
-import { useMainTabs, useTabVisible } from '../../app/MainTabsContext';
 import {
+  useMainTabs,
+  useTabVisible,
   navigateToChat,
   setScheduledFocusListener,
   consumeScheduledFocus,
   SCHEDULED_TAB_INDEX,
   type ScheduledFocusPayload,
-} from '../../app/mainTabsApi';
+} from '../../shared/navigation';
 
 import { ScheduledItem } from './ScheduledItem';
 import { getScheduledChatNavigation } from './scheduledNavigation';

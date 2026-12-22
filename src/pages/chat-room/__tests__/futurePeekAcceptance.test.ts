@@ -21,7 +21,7 @@ import {
   setScheduledFocusListener,
   __resetMainTabsApiForTests,
   SCHEDULED_TAB_INDEX,
-} from '../../../app/mainTabsApi';
+} from '../../../shared/navigation';
 
 describe('Future Peek MVP acceptance', () => {
   describe('1. Peek: atBottom + commit → future', () => {

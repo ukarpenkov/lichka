@@ -9,7 +9,7 @@ import {
   revealChatListForShare,
   __resetMainTabsApiForTests,
   SCHEDULED_TAB_INDEX,
-} from '../mainTabsApi';
+} from '..';
 
 describe('mainTabsApi', () => {
   const switchToTab = jest.fn();
