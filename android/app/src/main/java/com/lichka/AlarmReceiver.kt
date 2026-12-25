@@ -69,12 +69,9 @@ class AlarmReceiver : BroadcastReceiver() {
                 context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
             val tag = reminderTag(messageId, intervalMinutes, triggerTime)
             if (tag != null) {
-                val active = manager.activeNotifications.sortedByDescending { it.postTime }
-                val obsolete = redundantRepeat(active.map { it.tag }, tag)
-                if (obsolete != null) {
-                    val entry = active.first { it.tag == obsolete }
-                    manager.cancel(entry.tag, entry.id)
-                }
+                // Remove only this series. The new tag makes this a fresh post even if
+                // Android is still processing the cancellation of the previous card.
+                AlarmScheduler.cancelVisibleReminders(context, messageId)
             }
             manager.notify(tag, messageId.hashCode(), notification)
         }

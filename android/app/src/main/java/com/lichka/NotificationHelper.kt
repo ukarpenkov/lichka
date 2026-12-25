@@ -133,6 +133,7 @@ object NotificationHelper {
             .setDefaults(Notification.DEFAULT_SOUND or Notification.DEFAULT_VIBRATE)
             .setPriority(NotificationCompat.PRIORITY_HIGH)
             .setCategory(NotificationCompat.CATEGORY_REMINDER)
+            .setOnlyAlertOnce(false)
             .setAutoCancel(true)
             .setContentIntent(contentPendingIntent)
             .addAction(markReadAction)

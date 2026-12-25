@@ -13,16 +13,6 @@ internal fun restoredTrigger(triggerTime: Long, intervalMinutes: Int, now: Long)
     return now + interval - (now - triggerTime) % interval
 }
 
-// Leave room for one-shots and alarms below Android's per-app notification limit.
-internal fun redundantRepeat(activeTags: List<String?>, incomingTag: String): String? {
-    if (activeTags.size < 40) return null
-    val seen = mutableSetOf(incomingTag.substringBeforeLast(':'))
-    // Callers supply newest first. Keep the latest card of each series.
-    var oldest: String? = null
-    for (tag in activeTags.filterNotNull()) {
-        if (tag.startsWith(REPEAT_PREFIX) && !seen.add(tag.substringBeforeLast(':'))) {
-            oldest = tag
-        }
-    }
-    return oldest
-}
+// Before occurrence tags, a series used a single untagged notification.
+internal fun belongsToSeries(messageId: String, tag: String?): Boolean =
+    tag == null || tag.substringBeforeLast(':') == "$REPEAT_PREFIX$messageId"

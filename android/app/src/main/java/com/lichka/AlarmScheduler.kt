@@ -87,9 +87,13 @@ object AlarmScheduler {
     fun cancel(context: Context, messageId: String) {
         cancelPending(context, messageId)
         AlarmStorage.remove(context, messageId)
+        cancelVisibleReminders(context, messageId)
+    }
+
+    internal fun cancelVisibleReminders(context: Context, messageId: String) {
         val manager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
         for (entry in manager.activeNotifications) {
-            if (entry.id == messageId.hashCode() && entry.tag?.startsWith("repeat:$messageId:") == true) {
+            if (entry.id == messageId.hashCode() && belongsToSeries(messageId, entry.tag)) {
                 manager.cancel(entry.tag, entry.id)
             }
         }

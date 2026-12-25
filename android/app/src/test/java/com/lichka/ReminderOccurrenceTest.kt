@@ -3,6 +3,8 @@ package com.lichka
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Assert.assertFalse
 import org.junit.Test
 
 class ReminderOccurrenceTest {
@@ -41,13 +43,19 @@ class ReminderOccurrenceTest {
     }
 
     @Test
-    fun fullTrayReleasesOldestRepeatAndKeepsOtherSeriesAndAlarms() {
-        val tags = listOf("repeat:a:3", "repeat:b:2", "repeat:a:1", "repeat:c:1") + List(36) { null }
-        assertEquals("repeat:a:1", redundantRepeat(tags, "repeat:b:4"))
+    fun eachRepeatReplacesAllEarlierCardsInItsSeries() {
+        val active = mutableListOf<String?>(null, "repeat:a:10", "repeat:a:20", "repeat:b:10")
+        for (time in listOf(30L, 40L, 50L)) {
+            active.removeAll { belongsToSeries("a", it) }
+            active.add(reminderTag("a", 5, time))
+            assertEquals(listOf("repeat:b:10", "repeat:a:$time"), active)
+        }
     }
 
     @Test
-    fun smallTrayKeepsUnacknowledgedRepeats() {
-        assertNull(redundantRepeat(listOf("repeat:a:1"), "repeat:a:2"))
+    fun seriesWithSharedPrefixesStayIndependent() {
+        assertTrue(belongsToSeries("a", "repeat:a:10"))
+        assertFalse(belongsToSeries("a", "repeat:a:b:10"))
+        assertFalse(belongsToSeries("a", "widget"))
     }
 }
