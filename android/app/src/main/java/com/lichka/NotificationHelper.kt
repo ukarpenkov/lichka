@@ -68,6 +68,8 @@ object NotificationHelper {
             .addExtras(android.os.Bundle().apply { putString(AlarmScheduler.EXTRA_CHAT_ID, chatId) })
             .setContentTitle(chatTitle)
             .setContentText(body)
+            .setDefaults(Notification.DEFAULT_SOUND or Notification.DEFAULT_VIBRATE)
+            .setPriority(NotificationCompat.PRIORITY_HIGH)
             .setOngoing(true)
             .setAutoCancel(false)
             .setCategory(NotificationCompat.CATEGORY_ALARM)
@@ -85,6 +87,7 @@ object NotificationHelper {
         chatId: String,
         messageId: String,
         intervalMinutes: Int,
+        triggerTime: Long,
     ): Notification {
         val contentIntent =
             Intent(context, MainActivity::class.java).apply {
@@ -108,7 +111,7 @@ object NotificationHelper {
             chatTitle,
             intervalMinutes = intervalMinutes,
             isAlarm = false,
-            triggerTime = 0,
+            triggerTime = triggerTime,
         )
         val markReadAction = buildMarkReadAction(
             context,
@@ -118,7 +121,7 @@ object NotificationHelper {
             chatTitle,
             intervalMinutes = intervalMinutes,
             isAlarm = false,
-            triggerTime = 0,
+            triggerTime = triggerTime,
         )
 
         return NotificationCompat.Builder(context, NotificationModule.CHANNEL_REMINDERS)
@@ -127,6 +130,9 @@ object NotificationHelper {
             .addExtras(android.os.Bundle().apply { putString(AlarmScheduler.EXTRA_CHAT_ID, chatId) })
             .setContentTitle(chatTitle)
             .setContentText(body)
+            .setDefaults(Notification.DEFAULT_SOUND or Notification.DEFAULT_VIBRATE)
+            .setPriority(NotificationCompat.PRIORITY_HIGH)
+            .setCategory(NotificationCompat.CATEGORY_REMINDER)
             .setAutoCancel(true)
             .setContentIntent(contentPendingIntent)
             .addAction(markReadAction)
@@ -161,6 +167,7 @@ object NotificationHelper {
     ): NotificationCompat.Action {
         val snoozeIntent =
             Intent(context, AlarmReceiver::class.java).apply {
+                reminderTag(messageId, intervalMinutes, triggerTime)?.let { addCategory(it) }
                 action = ACTION_SNOOZE
                 putExtra(AlarmScheduler.EXTRA_MESSAGE_ID, messageId)
                 putExtra(AlarmScheduler.EXTRA_CHAT_ID, chatId)
@@ -197,6 +204,7 @@ object NotificationHelper {
     ): NotificationCompat.Action {
         val markReadIntent =
             Intent(context, AlarmReceiver::class.java).apply {
+                reminderTag(messageId, intervalMinutes, triggerTime)?.let { addCategory(it) }
                 action = ACTION_MARK_READ
                 putExtra(AlarmScheduler.EXTRA_MESSAGE_ID, messageId)
                 putExtra(AlarmScheduler.EXTRA_CHAT_ID, chatId)

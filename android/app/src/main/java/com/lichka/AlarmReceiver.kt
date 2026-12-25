@@ -16,11 +16,12 @@ class AlarmReceiver : BroadcastReceiver() {
         val isAlarm = intent.getBooleanExtra(AlarmScheduler.EXTRA_IS_ALARM, false)
         val triggerTime = intent.getLongExtra(AlarmScheduler.EXTRA_TRIGGER_TIME, 0)
 
+        val tag = reminderTag(messageId, intervalMinutes, triggerTime)
         when (intent.action) {
             NotificationHelper.snoozeAction ->
-                handleSnooze(context, messageId, chatId, body, chatTitle, intervalMinutes, isAlarm, triggerTime)
+                handleSnooze(context, messageId, chatId, body, chatTitle, intervalMinutes, isAlarm, tag)
             NotificationHelper.markReadAction ->
-                handleMarkRead(context, messageId, intervalMinutes, isAlarm)
+                handleMarkRead(context, messageId, intervalMinutes, isAlarm, tag)
             else -> synchronized(AlarmScheduler) {
                 // A broadcast may already be queued when the chat is deleted.
                 if (!AlarmStorage.isScheduled(AlarmStorage.loadAll(context), chatId, messageId)) return
@@ -62,11 +63,20 @@ class AlarmReceiver : BroadcastReceiver() {
         } else {
             val notification =
                 NotificationHelper.buildReminderNotification(
-                    context, body, chatTitle, chatId, messageId, intervalMinutes,
+                    context, body, chatTitle, chatId, messageId, intervalMinutes, triggerTime,
                 )
             val manager =
                 context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-            manager.notify(messageId.hashCode(), notification)
+            val tag = reminderTag(messageId, intervalMinutes, triggerTime)
+            if (tag != null) {
+                val active = manager.activeNotifications.sortedByDescending { it.postTime }
+                val obsolete = redundantRepeat(active.map { it.tag }, tag)
+                if (obsolete != null) {
+                    val entry = active.first { it.tag == obsolete }
+                    manager.cancel(entry.tag, entry.id)
+                }
+            }
+            manager.notify(tag, messageId.hashCode(), notification)
         }
 
         if (intervalMinutes > 0) {
@@ -88,10 +98,10 @@ class AlarmReceiver : BroadcastReceiver() {
         chatTitle: String,
         intervalMinutes: Int,
         isAlarm: Boolean,
-        triggerTime: Long,
+        tag: String?,
     ) {
         val manager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-        manager.cancel(messageId.hashCode())
+        manager.cancel(tag, messageId.hashCode())
 
         val snoozeTrigger =
             System.currentTimeMillis() + NotificationHelper.snoozeMinutes() * 60_000L
@@ -116,9 +126,10 @@ class AlarmReceiver : BroadcastReceiver() {
         messageId: String,
         intervalMinutes: Int,
         isAlarm: Boolean,
+        tag: String?,
     ) {
         val manager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-        manager.cancel(messageId.hashCode())
+        manager.cancel(tag, messageId.hashCode())
 
         // One-shot / alarm: снять pending. Periodic: следующий fire уже запланирован — не трогаем.
         if (isAlarm || intervalMinutes == 0) {

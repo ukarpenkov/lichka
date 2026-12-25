@@ -87,6 +87,12 @@ object AlarmScheduler {
     fun cancel(context: Context, messageId: String) {
         cancelPending(context, messageId)
         AlarmStorage.remove(context, messageId)
+        val manager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+        for (entry in manager.activeNotifications) {
+            if (entry.id == messageId.hashCode() && entry.tag?.startsWith("repeat:$messageId:") == true) {
+                manager.cancel(entry.tag, entry.id)
+            }
+        }
     }
 
     @Synchronized
@@ -120,12 +126,14 @@ object AlarmScheduler {
     fun rescheduleAll(context: Context) {
         val alarms = AlarmStorage.loadAll(context)
         val now = System.currentTimeMillis()
-        for (alarm in alarms) {
-            if (alarm.triggerAtMillis <= now) {
+        for (saved in alarms) {
+            val trigger = restoredTrigger(saved.triggerAtMillis, saved.intervalMinutes, now)
+            if (trigger == null) {
                 // Просрочен — удаляем
-                AlarmStorage.remove(context, alarm.messageId)
+                AlarmStorage.remove(context, saved.messageId)
                 continue
             }
+            val alarm = saved.copy(triggerAtMillis = trigger)
             if (alarm.isAlarm) {
                 scheduleAlarm(
                     context, alarm.messageId, alarm.chatId, alarm.body, alarm.chatTitle,

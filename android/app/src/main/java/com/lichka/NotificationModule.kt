@@ -1,8 +1,6 @@
 package com.lichka
 
 import android.app.AlarmManager
-import android.app.NotificationChannel
-import android.app.NotificationManager
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -23,12 +21,12 @@ class NotificationModule(reactContext: ReactApplicationContext) :
 
     override fun initialize() {
         super.initialize()
-        registerChannels(reactApplicationContext)
+        ensureNotificationChannels(reactApplicationContext)
     }
 
     @ReactMethod
     fun registerChannels() {
-        registerChannels(reactApplicationContext)
+        ensureNotificationChannels(reactApplicationContext)
     }
 
     @ReactMethod
@@ -198,33 +196,6 @@ class NotificationModule(reactContext: ReactApplicationContext) :
             .emit("onNotificationOpen", payload)
         // Delivered via event — don't leave pending for a later cold-start read.
         clearPendingOpen()
-    }
-
-    private fun registerChannels(context: Context) {
-        val manager =
-            context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-
-        val reminders =
-            NotificationChannel(
-                CHANNEL_REMINDERS,
-                "Reminders",
-                NotificationManager.IMPORTANCE_DEFAULT,
-            ).apply {
-                description = "Scheduled reminders"
-            }
-
-        val alarms =
-            NotificationChannel(
-                CHANNEL_ALARMS,
-                "Alarms",
-                NotificationManager.IMPORTANCE_HIGH,
-            ).apply {
-                description = "Full-screen alarms"
-                setBypassDnd(true)
-            }
-
-        manager.createNotificationChannel(reminders)
-        manager.createNotificationChannel(alarms)
     }
 
     companion object {
