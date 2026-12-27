@@ -48,6 +48,7 @@ export {
   isSameLocalDay,
   isToday,
   isTomorrow,
+  getDefaultScheduleDate,
   formatTimeOfDay,
   formatVoiceDuration,
   formatTime,

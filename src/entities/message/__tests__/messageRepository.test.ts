@@ -281,6 +281,28 @@ describe('messageRepository', () => {
   });
 
   describe('updateMessage', () => {
+    it.each(['reminder', 'alarm'])('reactivates a delivered %s at the new delivery time', (type) => {
+      const scheduledAt = '2099-01-02T10:00:00.000Z';
+      mockExecuteSync.mockReturnValueOnce({ rows: [{ ...sampleReminderRow, type, enabled: 0 }] });
+
+      const message = updateMessage('msg-2', { scheduledAt });
+
+      expect(message).toMatchObject({ enabled: true, scheduledAt, createdAt: scheduledAt });
+      expect(mockExecuteSync).toHaveBeenLastCalledWith(
+        expect.stringContaining('created_at = ?'),
+        ['Buy milk', 'buy milk', scheduledAt, null, 1, null, scheduledAt, message!.updatedAt, null, 'msg-2'],
+      );
+    });
+
+    it('keeps a delivered reminder in history when only the text changes', () => {
+      mockExecuteSync.mockReturnValueOnce({ rows: [{ ...sampleReminderRow, enabled: 0 }] });
+      expect(updateMessage('msg-2', { body: 'New text' })).toMatchObject({
+        enabled: false,
+        createdAt: sampleReminderRow.created_at,
+        scheduledAt: sampleReminderRow.scheduled_at,
+      });
+    });
+
     it('should update body and return updated message', () => {
       mockExecuteSync
         .mockReturnValueOnce({ rows: [sampleDbRow] })

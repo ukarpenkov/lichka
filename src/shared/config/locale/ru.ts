@@ -127,6 +127,7 @@ export const ru: LocaleBundle = {
     // Date/Time Picker
     selectDate: 'Выберите дату',
     selectTime: 'Выберите время',
+    chooseFutureTime: 'Выберите время в будущем',
     next: 'Далее',
     back: 'Назад',
     periodicity: 'Периодичность',

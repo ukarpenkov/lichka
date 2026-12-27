@@ -1,6 +1,6 @@
 import React, { useState, useCallback, useEffect } from 'react';
 import { Modal, View, Pressable, TextInput, StyleSheet, ScrollView } from 'react-native';
-import { useTheme, useLocale, formatScheduledAt, formatInterval, radii, fonts } from '../../shared/config';
+import { useTheme, useLocale, formatScheduledAt, formatInterval, getDefaultScheduleDate, radii, fonts } from '../../shared/config';
 import { Text, KeyboardAwareView } from '../../shared/ui';
 import { hapticTap } from '../../shared/lib';
 import { DateTimePicker } from '../../widgets/datetime-picker';
@@ -23,23 +23,33 @@ export function MessageEditor({ visible, message, onSave, onClose }: Props) {
   const [body, setBody] = useState('');
   const [scheduledAt, setScheduledAt] = useState<string | null>(null);
   const [intervalMinutes, setIntervalMinutes] = useState<number | null>(null);
-  const [datePickerVisible, setDatePickerVisible] = useState(false);
+  const [pickerDate, setPickerDate] = useState<Date | null>(null);
+  const [timeError, setTimeError] = useState(false);
   const [periodPickerVisible, setPeriodPickerVisible] = useState(false);
+  const canSave = Boolean(body.trim() || message?.payload);
 
   useEffect(() => {
     if (visible && message) {
       setBody(message.body);
       setScheduledAt(message.scheduledAt);
       setIntervalMinutes(message.intervalMinutes);
+      setTimeError(false);
+      setPickerDate(null);
     }
   }, [visible, message]);
 
   const handleSave = useCallback(() => {
-    if (!message) return;
+    if (!message || !canSave) return;
 
     const fields: EditFields = {};
     if (body !== message.body) fields.body = body;
-    if (scheduledAt !== message.scheduledAt) fields.scheduledAt = scheduledAt;
+    if (scheduledAt !== message.scheduledAt) {
+      if (scheduledAt && Date.parse(scheduledAt) <= Date.now()) {
+        setTimeError(true);
+        return;
+      }
+      fields.scheduledAt = scheduledAt;
+    }
     if (intervalMinutes !== message.intervalMinutes) fields.intervalMinutes = intervalMinutes;
 
     if (Object.keys(fields).length > 0) {
@@ -47,11 +57,12 @@ export function MessageEditor({ visible, message, onSave, onClose }: Props) {
     } else {
       onClose();
     }
-  }, [message, body, scheduledAt, intervalMinutes, onSave, onClose]);
+  }, [message, canSave, body, scheduledAt, intervalMinutes, onSave, onClose]);
 
   const handleDateConfirm = useCallback((date: Date) => {
     setScheduledAt(date.toISOString());
-    setDatePickerVisible(false);
+    setTimeError(false);
+    setPickerDate(null);
   }, []);
 
   const handlePeriodConfirm = useCallback((minutes: number) => {
@@ -104,7 +115,9 @@ export function MessageEditor({ visible, message, onSave, onClose }: Props) {
                   <Pressable
                     onPress={() => {
                       hapticTap();
-                      setDatePickerVisible(true);
+                      setPickerDate(scheduledAt && Date.parse(scheduledAt) > Date.now()
+                        ? new Date(scheduledAt)
+                        : getDefaultScheduleDate());
                     }}
                     style={styles.changeBtn}>
                     <Text variant="button" tone="ink">
@@ -112,6 +125,12 @@ export function MessageEditor({ visible, message, onSave, onClose }: Props) {
                     </Text>
                   </Pressable>
                 </View>
+              )}
+
+              {timeError && (
+                <Text variant="body-sm" accessibilityRole="alert" style={{ color: colors.destructive }}>
+                  {t.chooseFutureTime}
+                </Text>
               )}
 
               {isPeriodic && (
@@ -142,8 +161,8 @@ export function MessageEditor({ visible, message, onSave, onClose }: Props) {
                   {t.cancel}
                 </Text>
               </Pressable>
-              <Pressable onPress={handleSave} style={styles.btn}>
-                <Text variant="button" tone="ink">
+              <Pressable onPress={handleSave} style={styles.btn} disabled={!canSave} accessibilityRole="button">
+                <Text variant="button" tone={canSave ? 'ink' : 'mutedSoft'}>
                   {t.save}
                 </Text>
               </Pressable>
@@ -152,12 +171,14 @@ export function MessageEditor({ visible, message, onSave, onClose }: Props) {
         </Pressable>
       </KeyboardAwareView>
 
-      <DateTimePicker
-        visible={datePickerVisible}
-        value={scheduledAt ? new Date(scheduledAt) : new Date()}
-        onConfirm={handleDateConfirm}
-        onCancel={() => setDatePickerVisible(false)}
-      />
+      {pickerDate && (
+        <DateTimePicker
+          visible
+          value={pickerDate}
+          onConfirm={handleDateConfirm}
+          onCancel={() => setPickerDate(null)}
+        />
+      )}
 
       <PeriodPicker
         visible={periodPickerVisible}

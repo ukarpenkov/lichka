@@ -1,4 +1,4 @@
-import React, { useState, useCallback, useEffect, useRef, useMemo } from 'react';
+import React, { useState, useCallback, useEffect, useMemo } from 'react';
 import {
   Modal,
   View,
@@ -97,7 +97,7 @@ export function DateTimePicker({ visible, value, onConfirm, onCancel }: Props) {
   const monthShort = useMemo(() => getMonthLabels(locale), [locale]);
   const monthFull = useMemo(() => getFullMonthNames(locale), [locale]);
 
-  const savedValue = useRef<Date>(value);
+  const [timeError, setTimeError] = useState(false);
   const reduceMotion = useReduceMotion();
 
   const [year, setYear] = useState(value.getFullYear());
@@ -152,7 +152,6 @@ export function DateTimePicker({ visible, value, onConfirm, onCancel }: Props) {
     const m = value.getMonth();
     const y = value.getFullYear();
     const count = daysInMonth(y, m + 1);
-    savedValue.current = new Date(value);
     setYear(y);
     setMonth(m);
     setDay(d);
@@ -163,6 +162,10 @@ export function DateTimePicker({ visible, value, onConfirm, onCancel }: Props) {
     dayRotation.value = -(d - 1) * dayStep(count);
     monthRotation.value = -m * MONTH_STEP;
   }, [visible, value, dayRotation, monthRotation, dayCountSV, activeRing]);
+
+  useEffect(() => {
+    setTimeError(false);
+  }, [visible, year, month, day, hour, minute]);
 
   useEffect(() => {
     dayCountSV.value = dayCount;
@@ -285,14 +288,10 @@ export function DateTimePicker({ visible, value, onConfirm, onCancel }: Props) {
     const y = now.getFullYear();
     const m = now.getMonth();
     const d = now.getDate();
-    const h = now.getHours();
-    const min = now.getMinutes();
     const count = daysInMonth(y, m + 1);
     setYear(y);
     setMonth(m);
     setDay(d);
-    setHour(h);
-    setMinute(min);
     dayCountSV.value = count;
     dayRotation.value = withSpring(-(d - 1) * dayStep(count), SPRING);
     monthRotation.value = withSpring(-m * MONTH_STEP, SPRING);
@@ -306,8 +305,12 @@ export function DateTimePicker({ visible, value, onConfirm, onCancel }: Props) {
   }, [onCancel, activeRing]);
 
   const handleConfirm = useCallback(() => {
-    savedValue.current = new Date(year, month, day, hour, minute);
-    onConfirm(new Date(year, month, day, hour, minute));
+    const selected = new Date(year, month, day, hour, minute);
+    if (selected.getTime() <= Date.now()) {
+      setTimeError(true);
+      return;
+    }
+    onConfirm(selected);
   }, [year, month, day, hour, minute, onConfirm]);
 
   const handleOpenYearModal = useCallback(() => {
@@ -601,6 +604,11 @@ export function DateTimePicker({ visible, value, onConfirm, onCancel }: Props) {
               />
             </View>
 
+            {timeError && (
+              <Text variant="body-sm" accessibilityRole="alert" style={{ color: colors.destructive }}>
+                {t.chooseFutureTime}
+              </Text>
+            )}
             <View style={[styles.footer, { borderTopColor: `${text}0F` }]}>
               <Pressable
                 onPress={handleCancel}

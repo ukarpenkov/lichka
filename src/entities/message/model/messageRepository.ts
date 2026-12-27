@@ -92,11 +92,17 @@ export function updateMessage(
     fields.intervalMinutes !== undefined
       ? fields.intervalMinutes
       : existing.intervalMinutes;
-  const enabled =
-    fields.enabled !== undefined ? (fields.enabled ? 1 : 0) : existing.enabled ? 1 : 0;
   const payload =
     fields.payload !== undefined ? fields.payload : existing.payload;
   const now = new Date().toISOString();
+  // One-shot messages use their delivery time for history, search and unread counts.
+  const rescheduled =
+    (existing.type === 'reminder' || existing.type === 'alarm') &&
+    scheduledAt !== existing.scheduledAt;
+  const createdAt = rescheduled && scheduledAt ? scheduledAt : existing.createdAt;
+  const enabled = fields.enabled ?? (rescheduled
+    ? scheduledAt !== null && scheduledAt > now
+    : existing.enabled);
 
   const items = existing.checklist
     ? checklistFromText(body, existing.checklist)
@@ -105,14 +111,15 @@ export function updateMessage(
   if (checklist) body = checklist.map(item => item.text).join('\n');
 
   db.executeSync(
-    `UPDATE messages SET body = ?, body_lc = ?, scheduled_at = ?, interval_minutes = ?, enabled = ?, payload = ?, updated_at = ?, checklist = ? WHERE id = ?`,
+    `UPDATE messages SET body = ?, body_lc = ?, scheduled_at = ?, interval_minutes = ?, enabled = ?, payload = ?, created_at = ?, updated_at = ?, checklist = ? WHERE id = ?`,
     [
       body,
       normalizeSearchText(body),
       scheduledAt,
       intervalMinutes,
-      enabled,
+      enabled ? 1 : 0,
       payload,
+      createdAt,
       now,
       checklist ? JSON.stringify(checklist) : null,
       id,
@@ -126,10 +133,10 @@ export function updateMessage(
     body,
     scheduledAt,
     intervalMinutes,
-    enabled: enabled === 1,
+    enabled,
     payload,
     checklist,
-    createdAt: existing.createdAt,
+    createdAt,
     updatedAt: now,
   };
 }

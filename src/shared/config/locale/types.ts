@@ -123,6 +123,7 @@ export interface LocaleDictionary {
   // Date/Time Picker
   selectDate: string;
   selectTime: string;
+  chooseFutureTime: string;
   next: string;
   back: string;
   periodicity: string;

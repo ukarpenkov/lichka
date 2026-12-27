@@ -127,6 +127,7 @@ export const es: LocaleBundle = {
     // Date/Time Picker
     selectDate: 'Selecciona la fecha',
     selectTime: 'Selecciona la hora',
+    chooseFutureTime: 'Elige una hora futura',
     next: 'Siguiente',
     back: 'Atrás',
     periodicity: 'Periodicidad',

@@ -51,6 +51,12 @@ export function isTomorrow(date: Date, now: Date = new Date()): boolean {
   return isSameLocalDay(date, tomorrow);
 }
 
+/** Five minutes ahead, at the same minute precision as the scheduling picker. */
+export function getDefaultScheduleDate(): Date {
+  const minute = 60_000;
+  return new Date((Math.floor(Date.now() / minute) + 5) * minute);
+}
+
 /** Format a clock time as HH:MM (always 24h). */
 export function formatTimeOfDay(date: Date): string {
   const h = date.getHours().toString().padStart(2, '0');
