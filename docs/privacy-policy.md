@@ -1,7 +1,7 @@
 # Privacy Policy / Политика конфиденциальности
 
 **App / Приложение:** Lichka
-**Last updated / Дата последнего обновления:** 2026-08-15
+**Last updated / Дата последнего обновления:** 2026-12-26
 
 ---
 
@@ -30,7 +30,7 @@ Storage technology: a **SQLite** database file on your device and device key-val
 
 ### Optional Google Drive backup
 
-The App offers an **optional** backup feature. If you choose to use it, you sign in with your own **Google account**, and the App creates a **backup file in your own Google Drive** in the App's private data folder (App data folder). The backup is transferred between your device and **your own Google Drive account** — it is **not sent to the developer** and the developer has no access to it. You can remove the backup at any time by signing out or deleting it from your Google Drive.
+The App offers an **optional** backup feature. If you choose to use it, you sign in with your own **Google account**, and the App creates a **backup file in your own Google Drive** in the App's private data folder (App data folder). The backup is transferred between your device and **your own Google Drive account** — it is **not sent to the developer** and the developer has no access to it. When you start a backup, Lichka uploads a ZIP archive of chats and settings that can include photos, voice notes and chat icons. The app reads the archive when you request a restore. Signing out leaves the backup in place. To delete it, remove Lichka’s hidden app data in Google Drive settings.
 
 ### Import and export
 
@@ -42,7 +42,7 @@ The Android manifest may declare the following permissions, all used for the App
 
 - **`INTERNET`** — used only for the **optional Google Drive backup** feature. In the current version, the App does not use network access to collect or transmit your chats, messages, preferences or any content to the developer. (The permission may also be present for platform or dependency compatibility reasons.)
 - **`RECORD_AUDIO`** — used only when you actively record a voice message.
-- **`POST_NOTIFICATIONS`, `SCHEDULE_EXACT_ALARM`, `USE_EXACT_ALARM`, `RECEIVE_BOOT_COMPLETED`, `USE_FULL_SCREEN_INTENT`, `WAKE_LOCK`, `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS`** — used only for **local scheduled reminders** you set inside the App; all notification processing happens on your device.
+- **`VIBRATE`, `POST_NOTIFICATIONS`, `SCHEDULE_EXACT_ALARM`, `USE_EXACT_ALARM`, `RECEIVE_BOOT_COMPLETED`, `USE_FULL_SCREEN_INTENT`, `WAKE_LOCK`, `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS`** — used only for **local scheduled reminders** you set inside the App; all notification processing happens on your device.
 
 The App does **not** request location, contacts, SMS, or camera permissions for its core functionality.
 
@@ -93,7 +93,7 @@ We may update this policy from time to time. The **"Last updated"** date at the 
 
 ### Опциональный бэкап в Google Drive
 
-В Приложении есть **необязательная** функция резервного копирования. Если вы решите её использовать, вы входите в свой собственный **аккаунт Google**, и Приложение создаёт **файл резервной копии в вашем собственном Google Drive** в приватной папке данных Приложения (папка данных приложения). Резервная копия передаётся между вашим устройством и **вашим собственным аккаунтом Google Drive** — она **не отправляется разработчику**, и разработчик не имеет к ней доступа. Вы можете удалить резервную копию в любой момент, выйдя из аккаунта или удалив файл из Google Drive.
+В Приложении есть **необязательная** функция резервного копирования. Если вы решите её использовать, вы входите в свой собственный **аккаунт Google**, и Приложение создаёт **файл резервной копии в вашем собственном Google Drive** в приватной папке данных Приложения (папка данных приложения). Резервная копия передаётся между вашим устройством и **вашим собственным аккаунтом Google Drive** — она **не отправляется разработчику**, и разработчик не имеет к ней доступа. При запуске копирования Lichka загружает ZIP с чатами и настройками, в который могут входить фото, голосовые сообщения и значки чатов. При восстановлении по вашему запросу приложение читает архив. После выхода из аккаунта копия сохраняется. Чтобы удалить её, удалите скрытые данные Lichka в настройках Google Drive.
 
 ### Импорт и экспорт
 
@@ -105,7 +105,7 @@ We may update this policy from time to time. The **"Last updated"** date at the 
 
 - **`INTERNET`** — используется только для **опционального бэкапа в Google Drive**. В текущей версии Приложение не использует сетевой доступ для сбора или передачи ваших чатов, сообщений, настроек и любого контента разработчику. (Разрешение может также присутствовать по причинам совместимости платформы или зависимостей.)
 - **`RECORD_AUDIO`** — используется только тогда, когда вы сами записываете голосовое сообщение.
-- **`POST_NOTIFICATIONS`, `SCHEDULE_EXACT_ALARM`, `USE_EXACT_ALARM`, `RECEIVE_BOOT_COMPLETED`, `USE_FULL_SCREEN_INTENT`, `WAKE_LOCK`, `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS`** — используются только для **локальных отложенных напоминаний**, которые вы создаёте внутри Приложения; вся обработка уведомлений происходит на вашем устройстве.
+- **`VIBRATE`, `POST_NOTIFICATIONS`, `SCHEDULE_EXACT_ALARM`, `USE_EXACT_ALARM`, `RECEIVE_BOOT_COMPLETED`, `USE_FULL_SCREEN_INTENT`, `WAKE_LOCK`, `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS`** — используются только для **локальных отложенных напоминаний**, которые вы создаёте внутри Приложения; вся обработка уведомлений происходит на вашем устройстве.
 
 Для основной функциональности **не** запрашиваются геолокация, контакты, SMS или камера.
 

@@ -1,75 +1,28 @@
 # Google Play — Full description
 
-Store listing field: **Full description**  
-**Limit:** 4000 characters max.
-
-## Text
-
-Источник для ИИ-перевода: `docs/release/google-play-listing-source-en.md`.
+Источник для перевода — [английская карточка](google-play-listing-source-en.md).
 
 ```
-Lichka is a private journal that works like a chat with yourself.
+Lichka lets you turn a message to yourself into a reminder or an alarm. When the alert arrives, tap it to see the note in its original chat.
 
-Keep work in one chat, ideas in another, and a shopping list in a third. Each chat has its own name, icon, and history. Write a short line, record a voice note, or attach a photo. The thought stays in the chat where you put it.
+For example, write “Bring the keys” in your Home chat and set a reminder for tomorrow morning. Keep a photo of the key box in the same conversation. You can find both later by opening the chat.
 
-No account. No social feed. Your notes stay on your phone.
+Plan your reminders
 
-----
+• Send a note to save it immediately.
+• Choose a date and time for a one-time reminder.
+• Set a repeating interval for a routine. Each repeat replaces the previous alert for that reminder.
+• Set an alarm for a time you choose. If Android allows full-screen alerts, the alarm can appear over the lock screen.
 
-Four ways to send a message
+Check Scheduled to see what’s coming up or add the home screen widget. Sound, vibration and alert delivery depend on your Android settings and permissions.
 
-Every message starts in the same field. You choose when it should arrive:
+Keep your notes organized
 
-• Note. It appears in the chat immediately.
-• Reminder. You receive a notification at the time you set. Until then, it waits on the Scheduled screen.
-• Alarm. A full-screen alert covers the lock screen when you must not miss it.
-• Repeat. The same message comes back on an interval you choose, from a few minutes to several days.
+Create separate chats for work, errands and ideas. Attach photos, record voice notes and search across chats. Choose from 13 color themes.
 
-The message stays in its chat. Tap the notification to open that exact line.
+Storage and backup
 
-----
-
-Voice, photos, and search
-
-Hold to record a voice note of up to 60 seconds, then play it in the chat. Attach a photo when an image is clearer than a paragraph. Edit the text or the time later. Edited messages are marked as edited. Search all chats at once, or search inside one chat when you remember only a few words.
-
-----
-
-See what is coming
-
-The Scheduled screen lists every reminder, alarm, and repeat that is still waiting, in the order they will alert you. Open an item to jump into its chat. Inside a chat, pull up to see what is still scheduled there. Add the Android home screen widget to see the next item without opening the app.
-
-----
-
-A quiet screen
-
-The layout is plain on purpose: retro pixel-style titles, monospace type, and a stream of lines. It reads like a personal log.
-
-There are 13 two-color themes, including light, black, and green text on a black background. Choose the one that fits a dark room or a bright desk.
-
-Animation stays subtle. Sound and vibration are on by default. Turn either of them off in Settings.
-
-----
-
-Your notes stay with you
-
-Chats, photos, voice notes, and settings are stored on the device. Export a ZIP file when you want a full copy, including media. You can also save a data backup to Google Drive yourself. Photos, voice notes, and chat images travel only in the ZIP export. Import later by merging with the chats already on the phone, or by replacing them. Lichka does not upload anything in the background. A copy leaves the phone only when you export it.
-
-The app follows your phone language when that language is Russian, English, Spanish, German, French, or Portuguese. For any other phone language, the interface is in English.
-
-----
-
-Who it is for
-
-Lichka is for capturing a thought quickly and finding it later: work, study, ideas, lists, reminders, and alarms. The reminder stays in the same chat as the thought that started it.
-
-Create one chat. Send yourself something you want to keep.
+Your chats and settings are stored on your device. You can export a ZIP or choose to back up to your own Google Drive. Both archives can include photos, voice notes and chat icons. Google sign-in is only needed for Drive backup and restore.
 ```
 
-## Meta
-
-- **Length:** 2833 characters (limit 4000).
-- Language: English (United States), source for AI translations.
-- No competitor brand names in listing text.
-- Voice framed as voice notes in chat, not a standalone dictaphone app.
-- Google Drive backup is data only; photos, voice notes, and chat images are in the ZIP export.
+Длина — 1251 из 4000 символов.

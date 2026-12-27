@@ -1,134 +1,62 @@
 # en-US
 
 app_name:
-Lichka: Chats Reminders Alarms
+Lichka: Reminders & Notes
 
 short_description:
-Chat with yourself: private notes, reminders, and alarms. Works offline.
+Set one-time or recurring reminders in a chat with yourself. Works offline.
 
 full_description:
-Lichka is a private journal that works like a chat with yourself.
+Lichka lets you turn a message to yourself into a reminder or an alarm. When the alert arrives, tap it to see the note in its original chat.
 
-Keep work in one chat, ideas in another, and a shopping list in a third. Each chat has its own name, icon, and history. Write a short line, record a voice note, or attach a photo. The thought stays in the chat where you put it.
+For example, write “Bring the keys” in your Home chat and set a reminder for tomorrow morning. Keep a photo of the key box in the same conversation. You can find both later by opening the chat.
 
-No account. No social feed. Your notes stay on your phone.
+Plan your reminders
 
-----
+• Send a note to save it immediately.
+• Choose a date and time for a one-time reminder.
+• Set a repeating interval for a routine. Each repeat replaces the previous alert for that reminder.
+• Set an alarm for a time you choose. If Android allows full-screen alerts, the alarm can appear over the lock screen.
 
-Four ways to send a message
+Check Scheduled to see what’s coming up or add the home screen widget. Sound, vibration and alert delivery depend on your Android settings and permissions.
 
-Every message starts in the same field. You choose when it should arrive:
+Keep your notes organized
 
-• Note. It appears in the chat immediately.
-• Reminder. You receive a notification at the time you set. Until then, it waits on the Scheduled screen.
-• Alarm. A full-screen alert covers the lock screen when you must not miss it.
-• Repeat. The same message comes back on an interval you choose, from a few minutes to several days.
+Create separate chats for work, errands and ideas. Attach photos, record voice notes and search across chats. Choose from 13 color themes.
 
-The message stays in its chat. Tap the notification to open that exact line.
+Storage and backup
 
-----
-
-Voice, photos, and search
-
-Hold to record a voice note of up to 60 seconds, then play it in the chat. Attach a photo when an image is clearer than a paragraph. Edit the text or the time later. Edited messages are marked as edited. Search all chats at once, or search inside one chat when you remember only a few words.
-
-----
-
-See what is coming
-
-The Scheduled screen lists every reminder, alarm, and repeat that is still waiting, in the order they will alert you. Open an item to jump into its chat. Inside a chat, pull up to see what is still scheduled there. Add the Android home screen widget to see the next item without opening the app.
-
-----
-
-A quiet screen
-
-The layout is plain on purpose: retro pixel-style titles, monospace type, and a stream of lines. It reads like a personal log.
-
-There are 13 two-color themes, including light, black, and green text on a black background. Choose the one that fits a dark room or a bright desk.
-
-Animation stays subtle. Sound and vibration are on by default. Turn either of them off in Settings.
-
-----
-
-Your notes stay with you
-
-Chats, photos, voice notes, and settings are stored on the device. Export a ZIP file when you want a full copy, including media. You can also save a data backup to Google Drive yourself. Photos, voice notes, and chat images travel only in the ZIP export. Import later by merging with the chats already on the phone, or by replacing them. Lichka does not upload anything in the background. A copy leaves the phone only when you export it.
-
-The app follows your phone language when that language is Russian, English, Spanish, German, French, or Portuguese. For any other phone language, the interface is in English.
-
-----
-
-Who it is for
-
-Lichka is for capturing a thought quickly and finding it later: work, study, ideas, lists, reminders, and alarms. The reminder stays in the same chat as the thought that started it.
-
-Create one chat. Send yourself something you want to keep.
+Your chats and settings are stored on your device. You can export a ZIP or choose to back up to your own Google Drive. Both archives can include photos, voice notes and chat icons. Google sign-in is only needed for Drive backup and restore.
 
 # ru-RU
 
 app_name:
-Lichka: чаты, напоминания
+Lichka: напоминания и заметки
 
 short_description:
-Чат с собой: личные заметки, напоминания и будильники. Офлайн.
+Ставьте разовые и повторяющиеся напоминания в чате с собой. Работает офлайн.
 
 full_description:
-Lichka — личный журнал, который устроен как чат с собой.
+Lichka помогает превратить сообщение себе в напоминание или будильник. Нажмите на уведомление, чтобы открыть запись в том чате, где вы её оставили.
 
-Работа в одном чате, идеи в другом, список покупок в третьем. У каждого чата своё имя, значок и история. Напишите короткую строку, запишите голосовое или прикрепите фото. Мысль остаётся в том чате, куда вы её отправили.
+Например, напишите в чат «Дом» про ключи и поставьте напоминание на завтра. Рядом можно сохранить фото ящика, в котором они лежат. Утром нажмите на уведомление, чтобы открыть чат с этой записью.
 
-Без аккаунта. Без ленты. Заметки хранятся на телефоне.
+Как планировать дела
 
-----
+• Отправьте заметку, чтобы сразу сохранить её в чате.
+• Выберите дату и время для разового напоминания.
+• Задайте интервал для регулярных дел. Каждый повтор заменяет предыдущую карточку этого напоминания.
+• Установите будильник на нужное время. Если Android разрешает полноэкранные уведомления, будильник может появиться поверх экрана блокировки.
 
-Четыре способа отправить сообщение
+Смотрите ближайшие дела на экране «Запланировано» или в виджете на главном экране. Звук, вибрация и показ уведомлений зависят от системных настроек и разрешений Android.
 
-Каждое сообщение начинается в одном поле. Вы выбираете, когда оно придёт:
+Заметки по темам
 
-• Заметка. Сразу появляется в чате.
-• Напоминание. Уведомление приходит в заданное время. До этого сообщение ждёт на экране «Запланировано».
-• Будильник. Полноэкранный сигнал поверх экрана блокировки, когда пропустить нельзя.
-• Повтор. То же сообщение возвращается с выбранным интервалом: от нескольких минут до нескольких дней.
+Заведите отдельные чаты для работы, покупок и идей. Прикрепляйте фотографии, записывайте голосовые сообщения и ищите записи по всем чатам. На выбор есть 13 цветовых тем.
 
-Сообщение остаётся в своём чате. Нажмите на уведомление, чтобы открыть именно эту строку.
+Хранение и резервные копии
 
-----
-
-Голос, фото и поиск
-
-Удерживайте кнопку, чтобы записать голосовое до 60 секунд, и прослушайте его в чате. Прикрепите фото, если снимок яснее абзаца. Текст и время можно изменить позже. Изменённые сообщения помечаются. Ищите сразу по всем чатам или внутри одного, если помните только несколько слов.
-
-----
-
-Что впереди
-
-Экран «Запланировано» показывает каждое ожидающее напоминание, будильник и повтор в порядке срабатывания. Откройте пункт и перейдите в его чат. Внутри чата потяните вверх, чтобы увидеть, что ещё запланировано. Добавьте виджет на главный экран Android, чтобы видеть следующее, не открывая приложение.
-
-----
-
-Спокойный экран
-
-Оформление нарочно простое: пиксельные заголовки, моноширинный шрифт и поток строк. Это личный журнал, а не шумная переписка.
-
-13 двухцветных тем, включая светлую, чёрную и зелёный текст на чёрном фоне. Выберите ту, что подходит тёмной комнате или светлому столу.
-
-Анимация сдержанная. Звук и вибрация включены по умолчанию. И то и другое можно выключить в Настройках.
-
-----
-
-Заметки остаются у вас
-
-Чаты, фото, голосовые и настройки хранятся на устройстве. Экспортируйте ZIP, когда нужна полная копия вместе с медиафайлами. Данные можно также самостоятельно сохранить в Google Drive. Фото, голосовые и изображения чатов попадают только в ZIP. Позже импорт можно объединить с чатами на телефоне или заменить их. Lichka ничего не отправляет в фоне. Копия покидает телефон только когда вы её экспортируете.
-
-Язык приложения следует языку телефона, если это русский, английский, испанский, немецкий, французский или португальский. Для любого другого языка телефона интерфейс на английском.
-
-----
-
-Для кого это
-
-Lichka помогает быстро записать мысль и найти её позже: работа, учёба, идеи, списки, напоминания и будильники. Напоминание остаётся в том же чате, что и мысль, с которой оно началось.
-
-Создайте один чат. Отправьте себе то, что хотите сохранить.
+Чаты и настройки хранятся на устройстве. Можно экспортировать ZIP или по своему желанию сохранить копию в Google Drive. Оба архива могут содержать фото, голосовые сообщения и значки чатов. Вход в Google нужен только для копирования и восстановления через Google Drive.
 
 # uk
 
@@ -153,7 +81,7 @@ Lichka — це приватний журнал, влаштований як ч�
 
 • Нотатка. Одразу з’являється в чаті.
 • Нагадування. Сповіщення приходить у заданий час. До того повідомлення чекає на екрані «Заплановано».
-• Будильник. Повноекранний сигнал поверх екрана блокування, коли пропустити не можна.
+• Якщо Android дозволяє повноекранні сповіщення, будильник може з’явитися поверх екрана блокування.
 • Повтор. Те саме повідомлення повертається з обраним інтервалом: від кількох хвилин до кількох днів.
 
 Повідомлення лишається у своєму чаті. Натисніть сповіщення, щоб відкрити саме цей рядок.
@@ -184,7 +112,7 @@ Lichka — це приватний журнал, влаштований як ч�
 
 Нотатки залишаються у вас
 
-Чати, фото, голосові та налаштування зберігаються на пристрої. Експортуйте ZIP, коли потрібна повна копія разом із медіафайлами. Дані також можна самостійно зберегти в Google Drive. Фото, голосові та зображення чатів потрапляють лише в ZIP. Пізніше імпорт можна об’єднати з чатами на телефоні або замінити їх. Lichka нічого не надсилає у фоні. Копія залишає телефон лише тоді, коли ви її експортуєте.
+Чати й налаштування зберігаються на пристрої. Можна експортувати ZIP або за бажанням зберегти копію на Google Drive. Обидва архіви можуть містити фото, голосові повідомлення та значки чатів.
 
 Мова застосунку відповідає мові телефону, якщо це російська, англійська, іспанська, німецька, французька або португальська. Для будь-якої іншої мови телефону інтерфейс англійською.
 
@@ -219,7 +147,7 @@ Cada mensaje empieza en el mismo campo. Tú eliges cuándo llega:
 
 • Nota. Aparece en el chat al momento.
 • Recordatorio. Recibes una notificación a la hora que indicas. Hasta entonces espera en la pantalla Programado.
-• Alarma. Un aviso a pantalla completa cubre la pantalla de bloqueo cuando no puedes perdértelo.
+• Si Android permite los avisos a pantalla completa, la alarma puede aparecer en la pantalla de bloqueo.
 • Repetición. El mismo mensaje vuelve en el intervalo que elijas, desde unos minutos hasta varios días.
 
 El mensaje sigue en su chat. Toca la notificación para abrir esa línea exacta.
@@ -250,7 +178,7 @@ La animación es discreta. El sonido y la vibración están activados por defect
 
 Tus notas se quedan contigo
 
-Los chats, las fotos, las notas de voz y los ajustes se guardan en el dispositivo. Exporta un archivo ZIP cuando quieras una copia completa, con los medios. También puedes guardar tú mismo una copia de los datos en Google Drive. Las fotos, las notas de voz y las imágenes de los chats solo viajan en el ZIP. Importa más tarde fusionando con los chats que ya están en el móvil o sustituyéndolos. Lichka no sube nada en segundo plano. Una copia sale del teléfono solo cuando tú la exportas.
+Los chats y ajustes se guardan en el dispositivo. Puedes exportar un ZIP o guardar una copia en tu Google Drive si lo deseas. Ambos archivos pueden incluir fotos, notas de voz e iconos de chat.
 
 La aplicación sigue el idioma del teléfono cuando es ruso, inglés, español, alemán, francés o portugués. Con cualquier otro idioma del teléfono, la interfaz está en inglés.
 
@@ -285,7 +213,7 @@ Cada mensaje empieza en el mismo campo. Tú eliges cuándo llega:
 
 • Nota. Aparece en el chat de inmediato.
 • Recordatorio. Recibes una notificación a la hora que indicas. Hasta entonces espera en la pantalla Programado.
-• Alarma. Un aviso de pantalla completa cubre la pantalla de bloqueo cuando no puedes perdértelo.
+• Si Android permite las alertas de pantalla completa, la alarma puede aparecer en la pantalla de bloqueo.
 • Repetición. El mismo mensaje vuelve en el intervalo que elijas, desde unos minutos hasta varios días.
 
 El mensaje sigue en su chat. Toca la notificación para abrir esa línea exacta.
@@ -316,7 +244,7 @@ La animación es discreta. El sonido y la vibración están activados por defect
 
 Tus notas se quedan contigo
 
-Los chats, las fotos, las notas de voz y los ajustes se guardan en el dispositivo. Exporta un archivo ZIP cuando quieras una copia completa, con los archivos multimedia. También puedes guardar tú mismo una copia de los datos en Google Drive. Las fotos, las notas de voz y las imágenes de los chats solo van en el ZIP. Importa más tarde fusionando con los chats que ya están en el teléfono o reemplazándolos. Lichka no sube nada en segundo plano. Una copia sale del teléfono solo cuando tú la exportas.
+Los chats y la configuración se guardan en el dispositivo. Puedes exportar un ZIP o guardar una copia en tu Google Drive si lo deseas. Ambos archivos pueden incluir fotos, notas de voz e íconos de chat.
 
 La aplicación sigue el idioma del teléfono cuando es ruso, inglés, español, alemán, francés o portugués. Con cualquier otro idioma del teléfono, la interfaz está en inglés.
 
@@ -351,7 +279,7 @@ Toda mensagem começa no mesmo campo. Você escolhe quando ela chega:
 
 • Nota. Aparece na conversa na hora.
 • Lembrete. Você recebe uma notificação no horário definido. Até lá, ela espera na tela Programado.
-• Alarme. Um aviso em tela cheia cobre a tela de bloqueio quando você não pode perder o horário.
+• Se o Android permitir alertas em tela cheia, o alarme poderá aparecer na tela de bloqueio.
 • Repetição. A mesma mensagem volta no intervalo que você escolher, de alguns minutos a vários dias.
 
 A mensagem continua na conversa dela. Toque na notificação para abrir exatamente essa linha.
@@ -382,7 +310,7 @@ A animação é discreta. Som e vibração ficam ligados por padrão. Você pode
 
 Suas notas ficam com você
 
-Conversas, fotos, áudios e ajustes ficam no aparelho. Exporte um arquivo ZIP quando quiser uma cópia completa, com a mídia. Você também pode salvar um backup dos dados no Google Drive por conta própria. Fotos, áudios e imagens das conversas vão somente no ZIP. Importe depois juntando com as conversas que já estão no celular ou substituindo-as. Lichka não envia nada em segundo plano. Uma cópia só sai do celular quando você exporta.
+As conversas e configurações ficam no aparelho. Você pode exportar um ZIP ou salvar uma cópia no seu Google Drive se quiser. Ambos os arquivos podem incluir fotos, áudios e ícones das conversas.
 
 O idioma do app segue o idioma do celular quando ele é russo, inglês, espanhol, alemão, francês ou português. Em qualquer outro idioma do celular, a interface fica em inglês.
 
@@ -417,7 +345,7 @@ Cada mensagem começa no mesmo campo. Escolhe quando ela chega:
 
 • Nota. Aparece na conversa de imediato.
 • Lembrete. Recebe uma notificação à hora definida. Até lá, fica à espera no ecrã Programado.
-• Alarme. Um aviso em ecrã inteiro cobre o ecrã de bloqueio quando não pode falhar.
+• Se o Android permitir alertas em ecrã inteiro, o alarme pode aparecer no ecrã de bloqueio.
 • Repetição. A mesma mensagem volta no intervalo que escolher, de alguns minutos a vários dias.
 
 A mensagem continua na sua conversa. Toque na notificação para abrir exatamente essa linha.
@@ -448,7 +376,7 @@ A animação é discreta. Som e vibração ficam ligados por predefinição. Pod
 
 As suas notas ficam consigo
 
-Conversas, fotos, notas de voz e definições ficam no dispositivo. Exporte um ficheiro ZIP quando quiser uma cópia completa, com os ficheiros multimédia. Também pode guardar uma cópia dos dados no Google Drive. Fotos, notas de voz e imagens das conversas seguem apenas no ZIP. Importe mais tarde, juntando às conversas que já estão no telemóvel ou substituindo-as. Lichka não envia nada em segundo plano. Uma cópia só sai do telemóvel quando a exporta.
+As conversas e definições ficam no dispositivo. Pode exportar um ZIP ou guardar uma cópia no seu Google Drive, se quiser. Ambos os ficheiros podem incluir fotografias, notas de voz e ícones das conversas.
 
 A língua da aplicação segue a língua do telemóvel quando esta é russo, inglês, espanhol, alemão, francês ou português. Em qualquer outra língua do telemóvel, a interface fica em inglês.
 
@@ -483,7 +411,7 @@ Jede Nachricht beginnt im selben Feld. Du entscheidest, wann sie ankommt:
 
 • Notiz. Sie erscheint sofort im Chat.
 • Erinnerung. Du bekommst eine Benachrichtigung zur eingestellten Zeit. Bis dahin wartet sie auf dem Bildschirm Geplant.
-• Wecker. Ein Hinweis im Vollbild liegt über dem Sperrbildschirm, wenn du ihn nicht verpassen darfst.
+• Wenn Android Vollbildbenachrichtigungen zulässt, kann der Wecker auf dem Sperrbildschirm erscheinen.
 • Wiederholung. Dieselbe Nachricht kommt in einem Abstand zurück, den du wählst, von wenigen Minuten bis zu mehreren Tagen.
 
 Die Nachricht bleibt in ihrem Chat. Tippe auf die Benachrichtigung, um genau diese Zeile zu öffnen.
@@ -514,7 +442,7 @@ Die Animation bleibt dezent. Ton und Vibration sind standardmäßig an. Beides k
 
 Deine Notizen bleiben bei dir
 
-Chats, Fotos, Sprachnachrichten und Einstellungen liegen auf dem Gerät. Exportiere eine ZIP-Datei, wenn du eine vollständige Kopie samt Medien willst. Eine Datensicherung kannst du auch selbst in Google Drive speichern. Fotos, Sprachnachrichten und Chat-Bilder sind nur im ZIP-Export enthalten. Importiere später, indem du mit den Chats auf dem Telefon zusammenführst oder sie ersetzt. Lichka lädt im Hintergrund nichts hoch. Eine Kopie verlässt das Telefon nur, wenn du sie exportierst.
+Chats und Einstellungen bleiben auf dem Gerät. Du kannst eine ZIP-Datei exportieren oder auf Wunsch ein Backup in deinem Google Drive speichern. Beide Archive können Fotos, Sprachnachrichten und Chatbilder enthalten.
 
 Die App folgt der Telefonsprache, wenn sie Russisch, Englisch, Spanisch, Deutsch, Französisch oder Portugiesisch ist. Bei jeder anderen Telefonsprache ist die Oberfläche auf Englisch.
 
@@ -549,7 +477,7 @@ Chaque message commence dans le même champ. Vous choisissez quand il arrive :
 
 • Note. Elle apparaît tout de suite dans la discussion.
 • Rappel. Vous recevez une notification à l’heure choisie. En attendant, il reste sur l’écran Programmé.
-• Alarme. Une alerte en plein écran couvre l’écran de verrouillage quand vous ne devez pas la manquer.
+• Si Android autorise les alertes en plein écran, l’alarme peut s’afficher sur l’écran verrouillé.
 • Répétition. Le même message revient à l’intervalle que vous choisissez, de quelques minutes à plusieurs jours.
 
 Le message reste dans sa discussion. Touchez la notification pour ouvrir exactement cette ligne.
@@ -580,7 +508,7 @@ L’animation reste discrète. Le son et la vibration sont activés par défaut.
 
 Vos notes restent avec vous
 
-Discussions, photos, notes vocales et réglages sont stockés sur l’appareil. Exportez un fichier ZIP quand vous voulez une copie complète, médias compris. Vous pouvez aussi enregistrer vous-même une sauvegarde des données sur Google Drive. Les photos, les notes vocales et les images des discussions ne partent que dans l’export ZIP. Importez plus tard en fusionnant avec les discussions déjà sur le téléphone, ou en les remplaçant. Lichka n’envoie rien en arrière-plan. Une copie ne quitte le téléphone que lorsque vous l’exportez.
+Les discussions et réglages sont enregistrés sur l’appareil. Vous pouvez exporter un fichier ZIP ou, si vous le souhaitez, sauvegarder vos données sur votre Google Drive. Les deux archives peuvent inclure des photos, des notes vocales et des icônes de discussion.
 
 La langue de l’application suit celle du téléphone lorsqu’il s’agit du russe, de l’anglais, de l’espagnol, de l’allemand, du français ou du portugais. Pour toute autre langue du téléphone, l’interface est en anglais.
 
@@ -615,7 +543,7 @@ Ogni messaggio inizia nello stesso campo. Sei tu a scegliere quando arriva:
 
 • Nota. Compare subito nella chat.
 • Promemoria. Ricevi una notifica all’ora che imposti. Fino ad allora resta nella schermata Programmati.
-• Sveglia. Un avviso a schermo intero copre la schermata di blocco quando non puoi perderlo.
+• Se Android consente gli avvisi a schermo intero, la sveglia può apparire sulla schermata di blocco.
 • Ripetizione. Lo stesso messaggio torna all’intervallo che scegli, da pochi minuti a diversi giorni.
 
 Il messaggio resta nella sua chat. Tocca la notifica per aprire proprio quella riga.
@@ -646,7 +574,7 @@ L’animazione resta discreta. Suono e vibrazione sono attivi per impostazione p
 
 Le tue note restano con te
 
-Chat, foto, messaggi vocali e impostazioni restano sul dispositivo. Esporta un file ZIP quando vuoi una copia completa, contenuti multimediali inclusi. Puoi anche salvare tu stesso un backup dei dati su Google Drive. Foto, messaggi vocali e immagini delle chat viaggiano solo nell’export ZIP. Importa in seguito unendo le chat già presenti sul telefono oppure sostituendole. Lichka non carica nulla in background. Una copia lascia il telefono solo quando la esporti.
+Le chat e le impostazioni sono salvate sul dispositivo. Puoi esportare un file ZIP o, se vuoi, salvare una copia su Google Drive. Entrambi gli archivi possono includere foto, note vocali e icone delle chat.
 
 La lingua dell’app segue quella del telefono quando è russo, inglese, spagnolo, tedesco, francese o portoghese. Per qualsiasi altra lingua del telefono, l’interfaccia è in inglese.
 
@@ -681,7 +609,7 @@ Każda wiadomość zaczyna się w tym samym polu. Sam decydujesz, kiedy dotrze:
 
 • Notatka. Pojawia się w czacie od razu.
 • Przypomnienie. Dostajesz powiadomienie o ustawionej godzinie. Do tego czasu czeka na ekranie Zaplanowane.
-• Alarm. Alert na pełnym ekranie zakrywa ekran blokady, gdy nie możesz go przegapić.
+• Jeśli Android zezwala na alerty pełnoekranowe, alarm może się pojawić na ekranie blokady.
 • Powtórzenie. Ta sama wiadomość wraca w wybranym odstępie, od kilku minut do kilku dni.
 
 Wiadomość zostaje w swoim czacie. Dotknij powiadomienia, aby otworzyć dokładnie tę linijkę.
@@ -712,7 +640,7 @@ Animacja jest powściągliwa. Dźwięk i wibracje są włączone domyślnie. Ka�
 
 Twoje notatki zostają przy tobie
 
-Czaty, zdjęcia, wiadomości głosowe i ustawienia są zapisane na urządzeniu. Wyeksportuj plik ZIP, gdy chcesz pełną kopię razem z mediami. Kopię danych możesz też samodzielnie zapisać na Google Drive. Zdjęcia, wiadomości głosowe i obrazy czatów trafiają tylko do eksportu ZIP. Zaimportuj później, łącząc z czatami już obecnymi w telefonie albo je zastępując. Lichka niczego nie wysyła w tle. Kopia opuszcza telefon tylko wtedy, gdy ją eksportujesz.
+Czaty i ustawienia są zapisane na urządzeniu. Możesz wyeksportować plik ZIP lub opcjonalnie zapisać kopię na swoim Dysku Google (Google Drive). Oba archiwa mogą zawierać zdjęcia, nagrania głosowe i ikony czatów.
 
 Język aplikacji podąża za językiem telefonu, gdy jest to rosyjski, angielski, hiszpański, niemiecki, francuski albo portugalski. Przy każdym innym języku telefonu interfejs jest po angielsku.
 
@@ -747,7 +675,7 @@ Her mesaj aynı alanda başlar. Ne zaman geleceğini sen seçersin:
 
 • Not. Sohbette hemen görünür.
 • Anımsatıcı. Belirlediğin saatte bildirim alırsın. O zamana kadar Zamanlanmış ekranında bekler.
-• Alarm. Kaçırmaman gereken anda kilit ekranını kaplayan tam ekran uyarı.
+• Android tam ekran bildirimlere izin verirse alarm kilit ekranında görünebilir.
 • Tekrar. Aynı mesaj, seçtiğin aralıkla geri gelir: birkaç dakikadan birkaç güne.
 
 Mesaj kendi sohbetinde kalır. Bildirime dokununca tam o satır açılır.
@@ -778,7 +706,7 @@ Animasyon sakindir. Ses ve titreşim varsayılan olarak açıktır. İkisini de 
 
 Notların sende kalır
 
-Sohbetler, fotoğraflar, sesli notlar ve ayarlar cihazda durur. Medya dahil tam bir kopya istediğinde ZIP dosyası dışa aktar. Verilerin yedeğini Google Drive’a kendin de kaydedebilirsin. Fotoğraflar, sesli notlar ve sohbet görselleri yalnızca ZIP dışa aktarmada gider. Daha sonra telefondaki sohbetlerle birleştirerek veya onların yerine koyarak içe aktar. Lichka arka planda hiçbir şey yüklemez. Bir kopya telefondan yalnızca sen dışa aktarınca çıkar.
+Sohbetler ve ayarlar cihazınızda saklanır. ZIP dosyası dışa aktarabilir veya isterseniz Google Drive hesabınıza yedekleyebilirsiniz. Her iki arşiv de fotoğrafları, sesli notları ve sohbet simgelerini içerebilir.
 
 Uygulama dili, telefon dili Rusça, İngilizce, İspanyolca, Almanca, Fransızca veya Portekizce olduğunda telefonun dilini izler. Başka her telefon dilinde arayüz İngilizcedir.
 
@@ -813,7 +741,7 @@ Elk bericht begint in hetzelfde veld. Jij kiest wanneer het aankomt:
 
 • Notitie. Het verschijnt meteen in de chat.
 • Herinnering. Je krijgt een melding op het tijdstip dat je instelt. Tot dan wacht het op het scherm Gepland.
-• Alarm. Een melding op volledig scherm bedekt het vergrendelscherm als je hem niet mag missen.
+• Als Android meldingen op volledig scherm toestaat, kan de wekker op het vergrendelscherm verschijnen.
 • Herhaling. Hetzelfde bericht komt terug met een interval dat jij kiest, van een paar minuten tot enkele dagen.
 
 Het bericht blijft in zijn chat. Tik op de melding om precies die regel te openen.
@@ -844,7 +772,7 @@ Animatie blijft subtiel. Geluid en trilling staan standaard aan. Je kunt ze alle
 
 Je notities blijven bij jou
 
-Chats, foto’s, spraakberichten en instellingen staan op het apparaat. Exporteer een ZIP-bestand als je een volledige kopie wilt, inclusief media. Je kunt ook zelf een back-up van de gegevens op Google Drive zetten. Foto’s, spraakberichten en chatafbeeldingen gaan alleen mee in de ZIP-export. Importeer later door samen te voegen met de chats die al op de telefoon staan, of door ze te vervangen. Lichka uploadt niets op de achtergrond. Een kopie verlaat de telefoon alleen als jij hem exporteert.
+Chats en instellingen staan op je apparaat. Je kunt een ZIP-bestand exporteren of desgewenst een back-up in je eigen Google Drive opslaan. Beide archieven kunnen foto’s, spraakberichten en chatpictogrammen bevatten.
 
 De app volgt de taal van je telefoon als dat Russisch, Engels, Spaans, Duits, Frans of Portugees is. Bij elke andere telefoontaal is de interface Engels.
 
@@ -879,7 +807,7 @@ Varje meddelande börjar i samma fält. Du väljer när det kommer:
 
 • Anteckning. Den syns i chatten direkt.
 • Påminnelse. Du får en avisering vid tiden du ställer in. Tills dess väntar den på skärmen Schemalagt.
-• Alarm. En varning i helskärm täcker låsskärmen när du inte får missa den.
+• Om Android tillåter helskärmsaviseringar kan alarmet visas på låsskärmen.
 • Upprepning. Samma meddelande kommer tillbaka med det intervall du väljer, från några minuter till flera dagar.
 
 Meddelandet stannar i sin chatt. Tryck på aviseringen för att öppna just den raden.
@@ -910,7 +838,7 @@ Animationen är diskret. Ljud och vibration är på som standard. Du kan stänga
 
 Dina anteckningar stannar hos dig
 
-Chattar, foton, röstmeddelanden och inställningar lagras på enheten. Exportera en ZIP-fil när du vill ha en fullständig kopia, inklusive media. Du kan också själv spara en säkerhetskopia av uppgifterna på Google Drive. Foton, röstmeddelanden och chattbilder följer bara med i ZIP-exporten. Importera senare genom att slå ihop med chattarna som redan finns på telefonen, eller genom att ersätta dem. Lichka laddar inte upp något i bakgrunden. En kopia lämnar telefonen bara när du exporterar den.
+Chattar och inställningar sparas på enheten. Du kan exportera en ZIP-fil eller välja att säkerhetskopiera till din Google Drive. Båda arkiven kan innehålla foton, röstmeddelanden och chattikoner.
 
 Appens språk följer telefonens språk när det är ryska, engelska, spanska, tyska, franska eller portugisiska. För alla andra telefonspråk är gränssnittet på engelska.
 
@@ -945,7 +873,7 @@ Lichkaは、自分とのチャットのように使えるプライベートな�
 
 • メモ。すぐにチャットへ表示されます。
 • リマインダー。指定した時刻に通知が来ます。それまでは「予定」画面で待っています。
-• アラーム。見逃せないときに、ロック画面の上へ全画面で表示されます。
+• Android で全画面通知が許可されている場合は、ロック画面にアラームを全画面で表示できます。
 • 繰り返し。同じメッセージが、数分から数日までの間隔で戻ってきます。
 
 メッセージはそのチャットに残ります。通知をタップすると、その一行が開きます。
@@ -976,7 +904,7 @@ Lichkaは、自分とのチャットのように使えるプライベートな�
 
 メモは手元に残る
 
-チャット、写真、音声メモ、設定は端末の中に保存されます。メディアを含む完全なコピーが欲しいときはZIPを書き出します。データのバックアップを自分でGoogle Driveに保存することもできます。写真、音声メモ、チャットの画像が含まれるのはZIPの書き出しだけです。あとから、電話の中にあるチャットと結合するか、置き換えて読み込めます。Lichkaはバックグラウンドで何もアップロードしません。コピーが電話の外へ出るのは、自分で書き出したときだけです。
+チャットと設定は端末に保存されます。ZIP ファイルに書き出したり、必要に応じて自分の Google Drive にバックアップしたりできます。どちらにも写真、音声メモ、チャットのアイコンが含まれる場合があります。
 
 アプリの言語は、電話の言語がロシア語、英語、スペイン語、ドイツ語、フランス語、ポルトガル語のときにそれに従います。それ以外の電話の言語では、画面は英語です。
 
@@ -1011,7 +939,7 @@ Lichka는 나와의 채팅처럼 쓰는 개인적인 일기입니다.
 
 • 메모. 채팅에 바로 나타납니다.
 • 리마인더. 정한 시각에 알림이 옵니다. 그때까지는 예약 화면에 기다립니다.
-• 알람. 놓치면 안 될 때 잠금 화면 위로 전체 화면 알림이 뜹니다.
+• Android에서 전체 화면 알림을 허용하면 잠금 화면에 알람이 전체 화면으로 표시될 수 있습니다.
 • 반복. 같은 메시지가 몇 분에서 며칠까지, 고른 간격으로 다시 옵니다.
 
 메시지는 그 채팅에 남습니다. 알림을 누르면 바로 그 줄이 열립니다.
@@ -1042,7 +970,7 @@ Lichka는 나와의 채팅처럼 쓰는 개인적인 일기입니다.
 
 메모는 내 기기에 남습니다
 
-채팅, 사진, 음성 메모, 설정은 기기에 저장됩니다. 미디어까지 포함한 전체 사본이 필요하면 ZIP으로 내보내세요. 데이터 백업은 Google Drive에 직접 저장할 수도 있습니다. 사진, 음성 메모, 채팅 이미지는 ZIP 내보내기에만 포함됩니다. 나중에 휴대폰에 있는 채팅과 합치거나 바꿔서 가져올 수 있습니다. Lichka는 백그라운드에서 아무것도 올리지 않습니다. 사본이 휴대폰 밖으로 나가는 것은 직접 내보낼 때뿐입니다.
+채팅과 설정은 기기에 저장됩니다. ZIP 파일로 내보내거나 원하는 경우 내 Google Drive에 백업할 수 있습니다. 두 파일 모두 사진, 음성 메모, 채팅 아이콘을 포함할 수 있습니다.
 
 앱 언어는 휴대폰 언어가 러시아어, 영어, 스페인어, 독일어, 프랑스어, 포르투갈어일 때 그 언어를 따릅니다. 그 외의 휴대폰 언어에서는 화면이 영어입니다.
 
@@ -1077,7 +1005,7 @@ Lichka 是一本私密日记，用起来像和自己聊天。
 
 • 笔记。立刻出现在聊天里。
 • 提醒。在你设定的时间收到通知。在此之前，它等在「已安排」页面。
-• 闹钟。不能错过时，全屏提示会盖住锁屏。
+• 如果 Android 允许全屏通知，闹钟可以在锁屏上全屏显示。
 • 重复。同一条消息按你选的间隔回来，从几分钟到几天。
 
 消息留在原来的聊天里。点开通知，就会打开那一行。
@@ -1108,7 +1036,7 @@ Lichka 是一本私密日记，用起来像和自己聊天。
 
 笔记留在你这里
 
-聊天、照片、语音和设置都存在设备上。需要包含媒体的完整副本时，导出 ZIP。你也可以自己把数据备份存到 Google Drive。照片、语音和聊天图片只包含在 ZIP 导出里。之后可以与手机上已有的聊天合并导入，或直接替换。Lichka 不会在后台上传任何内容。副本只有在你导出时才会离开手机。
+聊天和设置保存在设备上。你可以导出 ZIP 文件，也可以选择备份到自己的 Google Drive。两种备份都可能包含照片、语音和聊天图标。
 
 当手机语言是俄语、英语、西班牙语、德语、法语或葡萄牙语时，应用会跟随该语言。其他手机语言下，界面为英语。
 
@@ -1143,7 +1071,7 @@ Lichka 是一本私人日記，用起來像和自己聊天。
 
 • 筆記。立刻出現在聊天裡。
 • 提醒。在你設定的時間收到通知。在此之前，它等在「已排程」頁面。
-• 鬧鐘。不能錯過時，全螢幕提示會蓋住鎖定畫面。
+• 如果 Android 允許全螢幕通知，鬧鐘可以在鎖定畫面上全螢幕顯示。
 • 重複。同一則訊息按你選的間隔回來，從幾分鐘到幾天。
 
 訊息留在原來的聊天裡。點開通知，就會打開那一行。
@@ -1174,7 +1102,7 @@ Lichka 是一本私人日記，用起來像和自己聊天。
 
 筆記留在你這裡
 
-聊天、照片、語音和設定都存在裝置上。需要包含媒體的完整副本時，匯出 ZIP。你也可以自己把資料備份存到 Google Drive。照片、語音和聊天圖片只包含在 ZIP 匯出裡。之後可以與手機上已有的聊天合併匯入，或直接取代。Lichka 不會在背景上傳任何內容。副本只有在你匯出時才會離開手機。
+聊天和設定儲存在裝置上。你可以匯出 ZIP 檔，也可以選擇備份到自己的 Google Drive。兩種備份都可能包含照片、語音和聊天圖示。
 
 當手機語言是俄語、英語、西班牙語、德語、法語或葡萄牙語時，應用程式會跟隨該語言。其他手機語言下，介面為英語。
 
@@ -1209,7 +1137,7 @@ Lichka دفتر خاص يعمل مثل دردشة مع نفسك.
 
 • ملاحظة. تظهر في الدردشة فورًا.
 • تذكير. يصلك إشعار في الوقت الذي تحدده. حتى ذلك الحين تنتظر في شاشة المجدول.
-• منبه. تنبيه بملء الشاشة يغطي شاشة القفل حين لا يجوز أن يفوتك.
+• يمكن أن يظهر المنبه على شاشة القفل إذا سمح Android بالتنبيهات بملء الشاشة.
 • تكرار. تعود الرسالة نفسها بالفاصل الذي تختاره، من بضع دقائق إلى عدة أيام.
 
 تبقى الرسالة في دردشتها. اضغط الإشعار لفتح ذلك السطر بعينه.
@@ -1240,7 +1168,7 @@ Lichka دفتر خاص يعمل مثل دردشة مع نفسك.
 
 ملاحظاتك تبقى معك
 
-الدردشات والصور والملاحظات الصوتية والإعدادات محفوظة على الجهاز. صدّر ملف ZIP حين تريد نسخة كاملة تشمل الوسائط. يمكنك أيضًا حفظ نسخة احتياطية من البيانات في Google Drive بنفسك. الصور والملاحظات الصوتية وصور الدردشات تسافر فقط في تصدير ZIP. استورد لاحقًا بالدمج مع الدردشات الموجودة على الهاتف، أو باستبدالها. Lichka لا يرفع شيئًا في الخلفية. لا تغادر نسخة الهاتف إلا حين تصدّرها.
+تُحفظ الدردشات والإعدادات على جهازك. يمكنك تصدير ملف ZIP أو اختيار حفظ نسخة احتياطية في حسابك على Google Drive. قد يتضمن كلا الملفين الصور والملاحظات الصوتية وأيقونات الدردشات.
 
 تتبع لغة التطبيق لغة الهاتف حين تكون الروسية أو الإنجليزية أو الإسبانية أو الألمانية أو الفرنسية أو البرتغالية. لأي لغة أخرى للهاتف تكون الواجهة بالإنجليزية.
 
@@ -1275,7 +1203,7 @@ Lichka एक निजी डायरी है, जो खुद से च�
 
 • नोट। वह तुरंत चैट में दिखता है।
 • रिमाइंडर। आपके तय समय पर सूचना आती है। तब तक वह निर्धारित स्क्रीन पर इंतज़ार करता है।
-• अलार्म। जब चूकना नहीं है, लॉक स्क्रीन पर पूरा स्क्रीन अलर्ट आ जाता है।
+• अगर Android फ़ुल-स्क्रीन सूचनाओं की अनुमति देता है, तो अलार्म लॉक स्क्रीन पर दिख सकता है।
 • दोहराव। वही संदेश आपके चुने अंतराल पर लौटता है, कुछ मिनटों से लेकर कई दिनों तक।
 
 संदेश अपनी चैट में रहता है। सूचना पर टैप करने से वही पंक्ति खुलती है।
@@ -1306,7 +1234,7 @@ Lichka एक निजी डायरी है, जो खुद से च�
 
 आपके नोट आपके पास रहते हैं
 
-चैट, फ़ोटो, वॉइस नोट और सेटिंग डिवाइस पर रहती हैं। मीडिया सहित पूरी कॉपी चाहिए हो तो ZIP निर्यात करें। डेटा का बैकअप आप खुद Google Drive पर भी सहेज सकते हैं। फ़ोटो, वॉइस नोट और चैट की तस्वीरें केवल ZIP निर्यात में जाती हैं। बाद में फ़ोन पर मौजूद चैट के साथ मिलाकर आयात करें, या उन्हें बदल दें। Lichka बैकग्राउंड में कुछ भी अपलोड नहीं करता। कॉपी फ़ोन तभी छोड़ती है जब आप उसे निर्यात करते हैं।
+चैट और सेटिंग आपके डिवाइस पर रहती हैं। आप ZIP फ़ाइल निर्यात कर सकते हैं या चाहें तो अपने Google Drive पर बैकअप रख सकते हैं। दोनों में फ़ोटो, वॉइस नोट और चैट आइकन शामिल हो सकते हैं।
 
 जब फ़ोन की भाषा रूसी, अंग्रेज़ी, स्पेनिश, जर्मन, फ़्रेंच या पुर्तगाली हो, ऐप उसी भाषा का अनुसरण करता है। किसी भी अन्य फ़ोन भाषा में इंटरफ़ेस अंग्रेज़ी में होता है।
 
@@ -1341,7 +1269,7 @@ Setiap pesan dimulai di kolom yang sama. Anda yang memilih kapan pesan itu tiba:
 
 • Catatan. Langsung muncul di chat.
 • Pengingat. Anda menerima notifikasi pada waktu yang ditentukan. Sampai saat itu, pesan menunggu di layar Terjadwal.
-• Alarm. Peringatan layar penuh menutupi layar kunci saat Anda tidak boleh melewatkannya.
+• Jika Android mengizinkan notifikasi layar penuh, alarm dapat muncul di layar kunci.
 • Pengulangan. Pesan yang sama kembali pada interval yang Anda pilih, dari beberapa menit sampai beberapa hari.
 
 Pesan tetap di chat-nya. Ketuk notifikasi untuk membuka baris itu saja.
@@ -1372,7 +1300,7 @@ Animasinya halus. Suara dan getaran aktif secara bawaan. Keduanya bisa dimatikan
 
 Catatan Anda tetap bersama Anda
 
-Chat, foto, catatan suara, dan setelan tersimpan di perangkat. Ekspor file ZIP saat Anda ingin salinan lengkap, termasuk media. Anda juga bisa menyimpan cadangan data ke Google Drive sendiri. Foto, catatan suara, dan gambar chat hanya ikut dalam ekspor ZIP. Impor nanti dengan menggabungkan chat yang sudah ada di ponsel, atau dengan menggantinya. Lichka tidak mengunggah apa pun di latar belakang. Salinan hanya meninggalkan ponsel saat Anda mengekspornya.
+Chat dan setelan tersimpan di perangkat. Anda dapat mengekspor ZIP atau memilih untuk mencadangkan ke Google Drive Anda. Kedua arsip dapat menyertakan foto, catatan suara, dan ikon chat.
 
 Bahasa aplikasi mengikuti bahasa ponsel jika bahasa itu Rusia, Inggris, Spanyol, Jerman, Prancis, atau Portugis. Untuk bahasa ponsel lain, antarmukanya dalam bahasa Inggris.
 
@@ -1407,7 +1335,7 @@ Mọi tin nhắn đều bắt đầu ở cùng một ô. Bạn chọn lúc nó �
 
 • Ghi chú. Hiện ngay trong cuộc trò chuyện.
 • Nhắc nhở. Bạn nhận thông báo vào giờ đã đặt. Trước đó, tin nhắn chờ ở màn hình Đã lên lịch.
-• Báo thức. Cảnh báo toàn màn hình phủ lên màn hình khóa khi bạn không được bỏ lỡ.
+• Nếu Android cho phép thông báo toàn màn hình, báo thức có thể hiện trên màn hình khóa.
 • Lặp lại. Cùng một tin nhắn quay lại theo khoảng bạn chọn, từ vài phút đến vài ngày.
 
 Tin nhắn ở lại cuộc trò chuyện của nó. Chạm thông báo để mở đúng dòng đó.
@@ -1438,7 +1366,7 @@ Chuyển động nhẹ. Âm thanh và rung bật theo mặc định. Có thể t
 
 Ghi chú ở lại với bạn
 
-Cuộc trò chuyện, ảnh, ghi âm và cài đặt được lưu trên thiết bị. Xuất tệp ZIP khi bạn muốn một bản sao đầy đủ, gồm cả phương tiện. Bạn cũng có thể tự lưu bản sao dữ liệu lên Google Drive. Ảnh, ghi âm và hình trong cuộc trò chuyện chỉ đi cùng bản xuất ZIP. Nhập sau bằng cách gộp với các cuộc trò chuyện đang có trên điện thoại, hoặc thay thế chúng. Lichka không tải gì lên ở chế độ nền. Bản sao chỉ rời điện thoại khi bạn xuất nó.
+Cuộc trò chuyện và cài đặt được lưu trên thiết bị. Bạn có thể xuất tệp ZIP hoặc chọn sao lưu vào Google Drive của mình. Cả hai bản sao đều có thể chứa ảnh, ghi âm và biểu tượng trò chuyện.
 
 Ngôn ngữ ứng dụng theo ngôn ngữ điện thoại khi đó là tiếng Nga, tiếng Anh, tiếng Tây Ban Nha, tiếng Đức, tiếng Pháp hoặc tiếng Bồ Đào Nha. Với mọi ngôn ngữ điện thoại khác, giao diện là tiếng Anh.
 
@@ -1473,7 +1401,7 @@ Lichka คือสมุดบันทึกส่วนตัวที่ใ�
 
 • โน้ต ปรากฏในแชททันที
 • เตือนความจำ คุณได้รับการแจ้งเตือนตามเวลาที่ตั้ง ก่อนหน้านั้นข้อความรออยู่ในหน้ากำหนดเวลา
-• นาฬิกาปลุก การแจ้งเตือนเต็มจอคลุมหน้าจอล็อกเมื่อคุณพลาดไม่ได้
+• หาก Android อนุญาตการแจ้งเตือนแบบเต็มหน้าจอ นาฬิกาปลุกอาจแสดงบนหน้าจอล็อกได้
 • ทำซ้ำ ข้อความเดิมกลับมาตามช่วงเวลาที่คุณเลือก ตั้งแต่ไม่กี่นาทีจนถึงหลายวัน
 
 ข้อความอยู่ในแชทของมัน แตะการแจ้งเตือนเพื่อเปิดบรรทัดนั้น
@@ -1504,7 +1432,7 @@ Lichka คือสมุดบันทึกส่วนตัวที่ใ�
 
 โน้ตอยู่กับคุณ
 
-แชท รูปภาพ บันทึกเสียง และการตั้งค่าเก็บไว้ในเครื่อง ส่งออกไฟล์ ZIP เมื่อต้องการสำเนาครบรวมสื่อ คุณยังบันทึกสำรองข้อมูลลง Google Drive เองได้ รูปภาพ บันทึกเสียง และรูปในแชทไปกับไฟล์ ZIP เท่านั้น นำเข้าภายหลังโดยรวมกับแชทที่มีอยู่บนโทรศัพท์ หรือแทนที่ทั้งหมด Lichka ไม่อัปโหลดอะไรในเบื้องหลัง สำเนาออกจากโทรศัพท์ก็ต่อเมื่อคุณส่งออก
+แชทและการตั้งค่าจะบันทึกไว้ในเครื่อง คุณส่งออกไฟล์ ZIP หรือเลือกสำรองข้อมูลไปยัง Google Drive ของคุณได้ ทั้งสองแบบอาจมีรูปภาพ บันทึกเสียง และไอคอนแชท
 
 ภาษาของแอปตามภาษาโทรศัพท์เมื่อเป็นรัสเซีย อังกฤษ สเปน เยอรมัน ฝรั่งเศส หรือโปรตุเกส หากเป็นภาษาอื่น อินเทอร์เฟซเป็นภาษาอังกฤษ
 
