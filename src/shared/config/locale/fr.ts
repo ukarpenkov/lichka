@@ -156,6 +156,7 @@ export const fr: LocaleBundle = {
     imagePreview: 'Aperçu',
     removeImage: 'Retirer',
     imagePickError: "Échec de la sélection de l'image",
+    imageSaveError: 'Impossible d’enregistrer l’image. Réessayez.',
     imageMessage: (w, h) => `[image:${w}x${h}]`,
 
     // Permissions

@@ -152,6 +152,7 @@ export interface LocaleDictionary {
   imagePreview: string;
   removeImage: string;
   imagePickError: string;
+  imageSaveError: string;
   imageMessage: (width: number, height: number) => string;
 
   // Permissions

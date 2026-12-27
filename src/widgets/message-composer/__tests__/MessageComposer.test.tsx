@@ -1,7 +1,13 @@
 import React from 'react';
 import { fireEvent, render, waitFor } from '@testing-library/react-native';
 import { Image, StyleSheet } from 'react-native';
+import { unlink } from 'react-native-fs';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { ensureExactAlarmPermission } from '../../../features/notifications';
+import { resolveMediaPath, saveImage } from '../../../shared/lib';
 import { MessageComposer } from '../MessageComposer';
+import { DateTimePicker } from '../../datetime-picker';
+import { PeriodPicker } from '../../period-picker';
 
 const mockCreateMessage = jest.fn();
 const mockScheduleNotification = jest.fn();
@@ -76,6 +82,7 @@ jest.mock('../../../shared/config/LocaleProvider', () => ({
   useLocale: () => ({
     t: {
       messageInput: 'Message...',
+      chooseFutureTime: 'Choose a future time',
       checklistMode: 'Checklist',
       messagePlaceholder: 'Message text...',
       imageMessage: (w: number, h: number) => `[image:${w}x${h}]`,
@@ -83,6 +90,7 @@ jest.mock('../../../shared/config/LocaleProvider', () => ({
       imagePreview: 'Preview',
       removeImage: 'Remove',
       imagePickError: 'Failed to pick image',
+      imageSaveError: 'Could not save the image. Please try again.',
       recording: (d: string) => `Recording ${d}`,
       microphonePermissionTitle: 'Microphone access required',
       microphonePermissionMessage: 'Allow microphone access in settings.',
@@ -146,8 +154,17 @@ jest.mock('../../../shared/ui/AlertDialog', () => {
   const ReactLocal = require('react');
   const { Text } = require('react-native');
   return {
-    AlertDialog: ({ visible, title, message }: { visible: boolean; title?: string; message?: string }) =>
-      visible ? ReactLocal.createElement(Text, { testID: 'alert-dialog' }, `${title}: ${message}`) : null,
+    AlertDialog: ({ visible, title, message, buttons, onClose }: {
+      visible: boolean; title?: string; message?: string;
+      buttons: { text: string; onPress?: () => void }[]; onClose: () => void;
+    }) => visible ? (
+      <>
+        {ReactLocal.createElement(Text, { testID: 'alert-dialog' }, `${title}: ${message}`)}
+        {buttons.map(button => (
+          <Text key={button.text} onPress={() => { button.onPress?.(); onClose(); }}>{button.text}</Text>
+        ))}
+      </>
+    ) : null,
   };
 });
 
@@ -163,6 +180,163 @@ beforeEach(() => {
 });
 
 describe('MessageComposer', () => {
+  describe('one-shot schedules', () => {
+    beforeEach(() => {
+      jest.useFakeTimers();
+      jest.setSystemTime(new Date(2026, 11, 31, 23, 58, 12));
+    });
+    afterEach(() => jest.useRealTimers());
+
+    it('does not send the draft when the first alarm guide is cancelled', async () => {
+      jest.mocked(AsyncStorage.getItem).mockResolvedValueOnce(null);
+      const screen = render(<MessageComposer chatId="chat-1" />);
+      fireEvent.changeText(screen.getByPlaceholderText('Message...'), 'Wake up');
+      fireEvent.press(screen.getByTestId('composer-alarm'));
+      const picker = screen.UNSAFE_getByType(DateTimePicker);
+      fireEvent(picker, 'confirm', picker.props.value);
+      fireEvent.press(await screen.findByText('Cancel'));
+      expect(screen.queryByTestId('alert-dialog')).toBeNull();
+      expect(screen.getByDisplayValue('Wake up')).toBeTruthy();
+      expect(mockCreateMessage).not.toHaveBeenCalled();
+    });
+
+    it('rechecks the chosen time after the first alarm guide', async () => {
+      jest.mocked(AsyncStorage.getItem).mockResolvedValueOnce(null);
+      jest.mocked(ensureExactAlarmPermission).mockResolvedValueOnce(true);
+      const screen = render(<MessageComposer chatId="chat-1" />);
+      fireEvent.changeText(screen.getByPlaceholderText('Message...'), 'Wake up');
+      fireEvent.press(screen.getByTestId('composer-alarm'));
+      const picker = screen.UNSAFE_getByType(DateTimePicker);
+      fireEvent(picker, 'confirm', picker.props.value);
+      expect(await screen.findByText('Exact alarms: Alarm guide')).toBeTruthy();
+      jest.setSystemTime(new Date(2027, 0, 1, 0, 5));
+      fireEvent.press(screen.getByText('Done'));
+      expect(await screen.findByText('Error: Choose a future time')).toBeTruthy();
+      fireEvent.press(screen.getByText('Done'));
+      expect(screen.getByDisplayValue('Wake up')).toBeTruthy();
+      expect(mockCreateMessage).not.toHaveBeenCalled();
+    });
+
+    it('schedules an alarm after the permission check', async () => {
+      jest.mocked(AsyncStorage.getItem).mockResolvedValueOnce('1');
+      jest.mocked(ensureExactAlarmPermission).mockResolvedValueOnce(true);
+      const screen = render(<MessageComposer chatId="chat-1" />);
+      fireEvent.changeText(screen.getByPlaceholderText('Message...'), 'Wake up');
+      fireEvent.press(screen.getByTestId('composer-alarm'));
+      const picker = screen.UNSAFE_getByType(DateTimePicker);
+      fireEvent(picker, 'confirm', picker.props.value);
+      await waitFor(() => expect(mockScheduleNotification).toHaveBeenCalledTimes(1));
+      expect(mockCreateMessage.mock.calls[0].slice(0, 4)).toEqual([
+        'chat-1', 'alarm', 'Wake up', new Date(2027, 0, 1, 0, 3).toISOString(),
+      ]);
+    });
+
+    it('keeps the draft when the user has not granted exact alarm permission', async () => {
+      jest.mocked(AsyncStorage.getItem).mockResolvedValueOnce('1');
+      jest.mocked(ensureExactAlarmPermission).mockResolvedValueOnce(false);
+      const screen = render(<MessageComposer chatId="chat-1" />);
+      fireEvent.changeText(screen.getByPlaceholderText('Message...'), 'Wake up');
+      fireEvent.press(screen.getByTestId('composer-alarm'));
+      const picker = screen.UNSAFE_getByType(DateTimePicker);
+      fireEvent(picker, 'confirm', picker.props.value);
+      expect(await screen.findByText('Exact alarms: Exact alarms message')).toBeTruthy();
+      expect(screen.getByDisplayValue('Wake up')).toBeTruthy();
+      expect(mockCreateMessage).not.toHaveBeenCalled();
+    });
+
+    it('offers a future reminder even when the default rolls over to the next year', () => {
+      const screen = render(<MessageComposer chatId="chat-1" />);
+      fireEvent.changeText(screen.getByPlaceholderText('Message...'), 'Milk');
+      fireEvent.press(screen.getByTestId('icon-Bell'));
+      const picker = screen.UNSAFE_getByType(DateTimePicker);
+      expect(picker.props.visible).toBe(true);
+      expect(picker.props.value).toEqual(new Date(2027, 0, 1, 0, 3));
+      fireEvent(picker, 'confirm', picker.props.value);
+      expect(mockCreateMessage.mock.calls[0].slice(0, 4)).toEqual([
+        'chat-1', 'reminder', 'Milk', new Date(2027, 0, 1, 0, 3).toISOString(),
+      ]);
+      expect(mockScheduleNotification).toHaveBeenCalledTimes(1);
+    });
+
+    it('retains the draft if the time expires before sending', () => {
+      const screen = render(<MessageComposer chatId="chat-1" />);
+      fireEvent.changeText(screen.getByPlaceholderText('Message...'), 'Milk');
+      fireEvent.press(screen.getByTestId('icon-Bell'));
+      const picker = screen.UNSAFE_getByType(DateTimePicker);
+      jest.setSystemTime(new Date(2027, 0, 1, 0, 5));
+      fireEvent(picker, 'confirm', picker.props.value);
+      expect(mockCreateMessage).not.toHaveBeenCalled();
+      expect(mockScheduleNotification).not.toHaveBeenCalled();
+      expect(screen.getByDisplayValue('Milk')).toBeTruthy();
+      expect(screen.getByText('Error: Choose a future time')).toBeTruthy();
+    });
+
+    it('removes only the copied image when the scheduled minute passes during copying', async () => {
+      jest.mocked(saveImage).mockImplementationOnce(async () => {
+        jest.setSystemTime(new Date(2027, 0, 1, 0, 5));
+        return 'media/images/new.jpg';
+      });
+      jest.mocked(resolveMediaPath).mockReturnValueOnce('/mock/docs/media/images/new.jpg');
+      const screen = render(
+        <MessageComposer chatId="chat-1" draftNonce={1} initialImageUri="file:///cache/source.jpg"
+          initialImageWidth={100} initialImageHeight={200} />,
+      );
+      fireEvent.press(screen.getByTestId('icon-Bell'));
+      const picker = screen.UNSAFE_getByType(DateTimePicker);
+      fireEvent(picker, 'confirm', picker.props.value);
+      expect(await screen.findByText('Error: Choose a future time')).toBeTruthy();
+      expect(unlink).toHaveBeenCalledWith('/mock/docs/media/images/new.jpg');
+      expect(screen.getByTestId('composer-image-preview').props.source.uri).toBe('file:///cache/source.jpg');
+      expect(mockCreateMessage).not.toHaveBeenCalled();
+    });
+  });
+
+  it('keeps the original draft when cancelling a reminder with a photo', async () => {
+    const screen = render(<MessageComposer chatId="chat-1" />);
+    fireEvent.changeText(screen.getByPlaceholderText('Message...'), 'Milk');
+    fireEvent.press(screen.getByTestId('icon-Paperclip'));
+    expect(await screen.findByTestId('composer-image-preview')).toBeTruthy();
+    fireEvent.press(screen.getByTestId('icon-Bell'));
+    fireEvent(screen.UNSAFE_getByType(DateTimePicker), 'cancel');
+    fireEvent.press(screen.getByTestId('icon-X'));
+    expect(screen.queryByTestId('composer-image-preview')).toBeNull();
+    expect(screen.getByDisplayValue('Milk')).toBeTruthy();
+    expect(mockCreateMessage).not.toHaveBeenCalled();
+  });
+
+  it('schedules a recurring message by interval without requiring a one-shot date', () => {
+    const screen = render(<MessageComposer chatId="chat-1" />);
+    fireEvent.changeText(screen.getByPlaceholderText('Message...'), 'Stand up');
+    fireEvent.press(screen.getByTestId('icon-Repeat'));
+    fireEvent(screen.UNSAFE_getByType(PeriodPicker), 'confirm', 60);
+    expect(mockCreateMessage.mock.calls[0].slice(0, 5)).toEqual([
+      'chat-1', 'periodic', 'Stand up', null, 60,
+    ]);
+    expect(mockScheduleNotification).toHaveBeenCalledTimes(1);
+  });
+
+  it('keeps the draft when cancelling a repeating schedule', () => {
+    const screen = render(<MessageComposer chatId="chat-1" />);
+    fireEvent.changeText(screen.getByPlaceholderText('Message...'), 'Stand up');
+    fireEvent.press(screen.getByTestId('icon-Repeat'));
+    fireEvent(screen.UNSAFE_getByType(PeriodPicker), 'cancel');
+    expect(screen.UNSAFE_getByType(PeriodPicker).props.visible).toBe(false);
+    expect(screen.getByDisplayValue('Stand up')).toBeTruthy();
+    expect(mockCreateMessage).not.toHaveBeenCalled();
+  });
+
+  it('keeps the image preview available for retry when saving the file fails', async () => {
+    jest.mocked(saveImage).mockRejectedValueOnce(new Error('disk full'));
+    const screen = render(
+      <MessageComposer chatId="chat-1" draftNonce={1} initialImageUri="file:///cache/source.jpg"
+        initialImageWidth={100} initialImageHeight={200} />,
+    );
+    fireEvent.press(screen.getByTestId('composer-send'));
+    expect(await screen.findByText('Error: Could not save the image. Please try again.')).toBeTruthy();
+    expect(screen.getByTestId('composer-image-preview')).toBeTruthy();
+    expect(mockCreateMessage).not.toHaveBeenCalled();
+  });
+
   it('reveals the checklist switch after an explicit newline, not ordinary typing', () => {
     const { getByPlaceholderText, queryByTestId, getByRole } = render(<MessageComposer chatId="chat-1" />);
     const input = getByPlaceholderText('Message...');

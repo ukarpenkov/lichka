@@ -10,7 +10,7 @@ import Animated, {
   runOnJS,
 } from 'react-native-reanimated';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { useTheme, useLocale, formatVoiceDuration, fonts, radii } from '../../shared/config';
+import { useTheme, useLocale, formatVoiceDuration, getDefaultScheduleDate, fonts, radii } from '../../shared/config';
 import { IconButton, Text, AlertDialog, AlarmClockIcon, MicIcon } from '../../shared/ui';
 import { createMessage, checklistFromText, type MessageType } from '../../entities/message';
 import { getSettings } from '../../entities/settings';
@@ -28,12 +28,13 @@ import {
   playSendSound,
   generateId,
   pickAndCompressImage,
+  resolveMediaPath,
   saveImage,
   useReduceMotion,
 } from '../../shared/lib';
 import { DateTimePicker } from '../datetime-picker';
 import { PeriodPicker } from '../period-picker';
-import { DocumentDirectoryPath } from 'react-native-fs';
+import { DocumentDirectoryPath, unlink } from 'react-native-fs';
 
 type Props = {
   chatId: string;
@@ -70,12 +71,12 @@ export function MessageComposer({
   const [body, setBody] = useState('');
   const [checklistMode, setChecklistMode] = useState(false);
   const [pickerMode, setPickerMode] = useState<PickerMode>(null);
-  const [pickerDate, setPickerDate] = useState(new Date());
+  const [pickerDate, setPickerDate] = useState(getDefaultScheduleDate);
   const [intervalVisible, setIntervalVisible] = useState(false);
   const [permissionDialog, setPermissionDialog] = useState(false);
   const [alarmGuideVisible, setAlarmGuideVisible] = useState(false);
   const [imagePreview, setImagePreview] = useState<{ uri: string; width: number; height: number } | null>(null);
-  const [imageErrorDialog, setImageErrorDialog] = useState(false);
+  const [sendError, setSendError] = useState<'imagePickError' | 'imageSaveError' | 'chooseFutureTime' | null>(null);
   const [voiceError, setVoiceError] = useState<VoiceError>(null);
 
   const { isRecording, durationMs, startRecording, stopRecording, cancelRecording } =
@@ -170,24 +171,33 @@ export function MessageComposer({
       const textBody = checklist ? checklist.map(item => item.text).join('\n') : body.trim();
       if (!textBody && !imagePreview) return;
 
-      let payload: string | null = null;
+      let savedPath: string | undefined;
       let msgId: string | undefined;
 
       if (imagePreview) {
         msgId = generateId();
-        const savedPath = await saveImage(imagePreview.uri, msgId);
-        payload = JSON.stringify({
-          uri: savedPath,
-          width: imagePreview.width,
-          height: imagePreview.height,
-        });
+        try {
+          savedPath = await saveImage(imagePreview.uri, msgId);
+        } catch {
+          setSendError('imageSaveError');
+          return;
+        }
       }
 
-      const hasImage = payload !== null;
-      const finalBody = textBody || (hasImage ? t.imageMessage(imagePreview!.width, imagePreview!.height) : '');
+      // Permission prompts and attachment copying can outlast the chosen minute.
+      if (opts?.scheduledAt && Date.parse(opts.scheduledAt) <= Date.now()) {
+        if (savedPath) await unlink(resolveMediaPath(savedPath)).catch(() => {});
+        setSendError('chooseFutureTime');
+        return;
+      }
+
+      const payload = imagePreview && savedPath
+        ? JSON.stringify({ uri: savedPath, width: imagePreview.width, height: imagePreview.height })
+        : null;
+      const finalBody = textBody || (imagePreview ? t.imageMessage(imagePreview.width, imagePreview.height) : '');
       if (!finalBody) return;
 
-      const finalType: MessageType = (type === 'simple' && hasImage) ? 'image' : type;
+      const finalType: MessageType = (type === 'simple' && payload) ? 'image' : type;
 
       const msg = createMessage(
         chatId,
@@ -221,7 +231,7 @@ export function MessageComposer({
         setImagePreview({ uri: result.uri, width: result.width, height: result.height });
       }
     } catch {
-      setImageErrorDialog(true);
+      setSendError('imagePickError');
     }
   }, []);
 
@@ -239,12 +249,12 @@ export function MessageComposer({
   }, [sendMessage]);
 
   const handleReminder = useCallback(() => {
-    setPickerDate(new Date());
+    setPickerDate(getDefaultScheduleDate());
     setPickerMode('reminder');
   }, []);
 
   const handleAlarm = useCallback(() => {
-    setPickerDate(new Date());
+    setPickerDate(getDefaultScheduleDate());
     setPickerMode('alarm');
   }, []);
 
@@ -473,7 +483,7 @@ export function MessageComposer({
             </AnimatedPressable>
           )}
           <IconButton icon={Repeat} size={22} color={colors.muted} haptic onPress={handlePeriodic} disabled={!imagePreview && !body.trim()} />
-          <IconButton icon={AlarmClockIcon} size={22} color={colors.muted} haptic onPress={handleAlarm} disabled={!imagePreview && !body.trim()} />
+          <IconButton testID="composer-alarm" icon={AlarmClockIcon} size={22} color={colors.muted} haptic onPress={handleAlarm} disabled={!imagePreview && !body.trim()} />
           <IconButton icon={Bell} size={22} color={colors.muted} haptic onPress={handleReminder} disabled={!imagePreview && !body.trim()} />
           <IconButton testID="composer-send" icon={Send} size={22} color={colors.ink} haptic onPress={handleSend} disabled={!imagePreview && !body.trim()} />
         </View>
@@ -521,13 +531,11 @@ export function MessageComposer({
       />
 
       <AlertDialog
-        visible={imageErrorDialog}
+        visible={sendError !== null}
         title={t.error}
-        message={t.imagePickError}
-        buttons={[
-          { text: t.done, onPress: () => setImageErrorDialog(false) },
-        ]}
-        onClose={() => setImageErrorDialog(false)}
+        message={sendError ? t[sendError] : undefined}
+        buttons={[{ text: t.done }]}
+        onClose={() => setSendError(null)}
       />
 
       <AlertDialog

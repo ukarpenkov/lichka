@@ -156,6 +156,7 @@ export const ru: LocaleBundle = {
     imagePreview: 'Предпросмотр',
     removeImage: 'Убрать',
     imagePickError: 'Не удалось выбрать изображение',
+    imageSaveError: 'Не удалось сохранить изображение. Попробуйте ещё раз.',
     imageMessage: (w, h) => `[image:${w}x${h}]`,
 
     // Permissions
