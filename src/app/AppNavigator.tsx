@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { BackHandler, Platform, StatusBar } from 'react-native';
 import {
   NavigationContainer,
@@ -31,6 +31,7 @@ import { SPRING_SNAP } from '../shared/lib/animations';
 import { SwipeablePager, PagerTabBar } from './SwipeablePager';
 import {
   MainTabsProvider,
+  CHAT_TAB_INDEX,
   useMainTabs,
   setMainTabsApi,
   setNavigationReady,
@@ -55,7 +56,6 @@ const RootStack = createNativeStackNavigator<RootStackParamList>();
 const Stack = createNativeStackNavigator<ChatStackParamList>();
 const SettingsStack = createNativeStackNavigator<SettingsStackParamList>();
 
-const CHAT_TAB_INDEX = 0;
 const SETTINGS_TAB_INDEX = 2;
 
 function NotificationHandler() {
@@ -83,7 +83,9 @@ function useIndependentStackBridge(
     [tabIndex, setNestedStackOpen],
   );
 
-  useEffect(() => {
+  // BackHandler runs newest listeners first. Register before focused overlays,
+  // including when returning from another pager tab.
+  useLayoutEffect(() => {
     const sub = BackHandler.addEventListener('hardwareBackPress', () => {
       if (activeIndex !== tabIndex) return false;
       if (navRef.current?.canGoBack()) {

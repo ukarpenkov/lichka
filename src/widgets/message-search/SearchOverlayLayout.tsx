@@ -1,5 +1,6 @@
-import React, { type RefObject } from 'react';
+import React, { useCallback, type RefObject } from 'react';
 import {
+  BackHandler,
   Platform,
   StyleSheet,
   TextInput,
@@ -8,8 +9,10 @@ import {
   type TextStyle,
 } from 'react-native';
 import Animated, { FadeOut, SlideInDown } from 'react-native-reanimated';
+import { useFocusEffect } from '@react-navigation/native';
 
 import { IconButton, KeyboardAwareView } from '../../shared/ui';
+import { CHAT_TAB_INDEX, useMainTabs } from '../../shared/navigation';
 import { X } from '../../shared/ui/pixel';
 import { radii, spacing, useTheme } from '../../shared/config';
 
@@ -43,6 +46,18 @@ export function SearchOverlayLayout({
   children,
 }: SearchOverlayLayoutProps) {
   const { colors } = useTheme();
+  const { activeIndex } = useMainTabs();
+
+  useFocusEffect(
+    useCallback(() => {
+      if (activeIndex !== CHAT_TAB_INDEX) return;
+      const subscription = BackHandler.addEventListener('hardwareBackPress', () => {
+        onClose();
+        return true;
+      });
+      return () => subscription.remove();
+    }, [activeIndex, onClose]),
+  );
 
   return (
     <Animated.View

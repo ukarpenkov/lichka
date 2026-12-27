@@ -146,6 +146,7 @@ jest.mock('react-native-reanimated', () => {
     FadeOut: { duration: () => ({}) },
     FadeInUp: { springify: () => ({ damping: () => ({ stiffness: () => ({}) }) }) },
     FadeOutDown: { duration: () => ({}) },
+    SlideInDown: { duration: () => ({ springify: () => ({ damping: () => ({ stiffness: () => ({}) }) }) }) },
     Layout: { springify: () => ({ damping: () => ({ stiffness: () => ({}) }) }) },
     ZoomIn: { duration: () => ({ springify: () => ({ damping: () => ({ stiffness: () => ({}) }) }) }) },
     ZoomOut: { duration: () => ({}) },
