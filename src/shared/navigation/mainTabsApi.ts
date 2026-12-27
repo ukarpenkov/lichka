@@ -7,7 +7,8 @@
 
 import type { ChatRoomParams, NavigateToChatOptions } from './types';
 
-/** Scheduled tab index in SwipeablePager (Chats=0, Scheduled=1, Settings=2). */
+/** Tab indices in SwipeablePager. */
+export const CHAT_TAB_INDEX = 0;
 export const SCHEDULED_TAB_INDEX = 1;
 
 export type MainTabsApi = {

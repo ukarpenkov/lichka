@@ -15,6 +15,7 @@ export {
   useOnTabVisible,
 } from './MainTabsContext';
 export {
+  CHAT_TAB_INDEX,
   SCHEDULED_TAB_INDEX,
   setMainTabsApi,
   getMainTabsApi,
