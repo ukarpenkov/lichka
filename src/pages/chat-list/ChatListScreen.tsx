@@ -1,7 +1,7 @@
 import React, { useState, useCallback, useEffect } from 'react';
 import { View, StyleSheet, Platform } from 'react-native';
 import Animated, { Layout } from 'react-native-reanimated';
-import { useFocusEffect, useNavigation } from '@react-navigation/native';
+import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { MagicWand, Search, X } from '../../shared/ui/pixel';
 
@@ -19,7 +19,6 @@ import { hapticTap } from '../../shared/lib';
 import { getChats, type Chat } from '../../entities/chat';
 import { getUnreadCounts } from '../../entities/message';
 import {
-  useOnTabVisible,
   setChatStackNavigation,
   type ChatStackParamList,
 } from '../../shared/navigation';
@@ -35,6 +34,7 @@ import {
 import { ChatListItem } from './ChatListItem';
 import { ChatContextMenu } from './ChatContextMenu';
 import { GlobalSearch } from './GlobalSearch';
+import { useChatListRefresh } from './useChatListRefresh';
 
 type Nav = NativeStackNavigationProp<ChatStackParamList, 'ChatList'>;
 
@@ -57,20 +57,13 @@ export function ChatListScreen() {
     }
   }, [shareDraft]);
 
-  useFocusEffect(
-    useCallback(() => {
-      setChats(getChats());
-      setUnreadCounts(getUnreadCounts());
-    }, []),
-  );
-
   const refresh = useCallback(() => {
     setChats(getChats());
     setUnreadCounts(getUnreadCounts());
     syncScheduledWidgetSnapshot();
   }, []);
 
-  useOnTabVisible(0, refresh, [refresh]);
+  useChatListRefresh(refresh);
 
   useEffect(() => {
     setChatStackNavigation({
