@@ -53,7 +53,7 @@ const TYPE_ICON: Record<Exclude<MessageType, 'simple'>, PixelIconComponent | nul
  * Terminal log line — replaces MessageBubble.
  * Pattern: [HH:MM]  [icon?]  text…
  */
-export const MessageLine = React.memo(function MessageLine({
+export const MessageLine = React.memo(function MessageLineContent({
   message,
   highlighted,
   animateEnter = true,
@@ -92,8 +92,9 @@ export const MessageLine = React.memo(function MessageLine({
     onLongPress(message);
   }, [message, onLongPress, reduceMotion]);
 
+  const timestamp = formatLogTime(message.createdAt);
   const accessibilityLabel = [
-    formatLogTime(message.createdAt),
+    timestamp,
     typeA11y,
     isVoice ? undefined : message.body,
     isEdited ? t.edited : undefined,
@@ -131,7 +132,7 @@ export const MessageLine = React.memo(function MessageLine({
           },
         ]}>
         <Text variant="mono-meta" tone="muted" style={styles.time}>
-          {formatLogTime(message.createdAt)}
+          {timestamp}
         </Text>
 
         {TypeIcon ? (

@@ -3,7 +3,7 @@ import { fireEvent, render, waitFor } from '@testing-library/react-native';
 import { Image, StyleSheet } from 'react-native';
 import { unlink } from 'react-native-fs';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { ensureExactAlarmPermission } from '../../../features/notifications';
+import { ensureExactAlarmPermission, requestBatteryOptimizationExemption } from '../../../features/notifications';
 import { resolveMediaPath, saveImage } from '../../../shared/lib';
 import { MessageComposer } from '../MessageComposer';
 import { DateTimePicker } from '../../datetime-picker';
@@ -169,6 +169,8 @@ jest.mock('../../../shared/ui/AlertDialog', () => {
 });
 
 beforeEach(() => {
+  jest.mocked(ensureExactAlarmPermission).mockReset();
+  jest.mocked(requestBatteryOptimizationExemption).mockClear();
   mockCreateMessage.mockReset();
   mockScheduleNotification.mockReset();
   mockPlaySendSound.mockReset();
@@ -217,6 +219,23 @@ describe('MessageComposer', () => {
       expect(mockCreateMessage).not.toHaveBeenCalled();
     });
 
+    it('checks battery restrictions before scheduling the first alarm after the guide', async () => {
+      jest.mocked(AsyncStorage.getItem).mockResolvedValueOnce(null);
+      jest.mocked(ensureExactAlarmPermission).mockResolvedValueOnce(true);
+      const screen = render(<MessageComposer chatId="chat-1" />);
+      fireEvent.changeText(screen.getByPlaceholderText('Message...'), 'Wake up');
+      fireEvent.press(screen.getByTestId('composer-alarm'));
+      const picker = screen.UNSAFE_getByType(DateTimePicker);
+      fireEvent(picker, 'confirm', picker.props.value);
+      fireEvent.press(await screen.findByText('Done'));
+      await waitFor(() => expect(mockScheduleNotification).toHaveBeenCalledTimes(1));
+      expect(ensureExactAlarmPermission).toHaveBeenCalledTimes(1);
+      expect(requestBatteryOptimizationExemption).toHaveBeenCalledTimes(1);
+      expect(jest.mocked(requestBatteryOptimizationExemption).mock.invocationCallOrder[0])
+        .toBeLessThan(mockScheduleNotification.mock.invocationCallOrder[0]);
+      expect(screen.queryByTestId('alert-dialog')).toBeNull();
+    });
+
     it('schedules an alarm after the permission check', async () => {
       jest.mocked(AsyncStorage.getItem).mockResolvedValueOnce('1');
       jest.mocked(ensureExactAlarmPermission).mockResolvedValueOnce(true);
@@ -240,6 +259,7 @@ describe('MessageComposer', () => {
       const picker = screen.UNSAFE_getByType(DateTimePicker);
       fireEvent(picker, 'confirm', picker.props.value);
       expect(await screen.findByText('Exact alarms: Exact alarms message')).toBeTruthy();
+      expect(requestBatteryOptimizationExemption).not.toHaveBeenCalled();
       expect(screen.getByDisplayValue('Wake up')).toBeTruthy();
       expect(mockCreateMessage).not.toHaveBeenCalled();
     });

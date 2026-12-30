@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Lichka</string>
+    <string name="app_name" translatable="false">Lichka</string>
     <string name="widget_scheduled_title">Запланировано</string>
     <string name="widget_scheduled_empty">Нет запланированных</string>
     <string name="widget_scheduled_untitled">Напоминание</string>

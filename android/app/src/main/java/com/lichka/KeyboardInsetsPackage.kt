@@ -29,6 +29,19 @@ internal class KeyboardInsetsView(private val reactContext: ThemedReactContext) 
         super.onAttachedToWindow()
         lastOverlap = -1
         viewTreeObserver.addOnPreDrawListener(this)
+        if (hasWindowFocus()) notifyWindowFocus()
+    }
+
+    // A React Native Modal can fire onShow before Android accepts IME requests.
+    override fun onWindowFocusChanged(hasWindowFocus: Boolean) {
+        super.onWindowFocusChanged(hasWindowFocus)
+        if (hasWindowFocus) notifyWindowFocus()
+    }
+
+    private fun notifyWindowFocus() {
+        if (id == NO_ID) return
+        val dispatcher = UIManagerHelper.getEventDispatcher(reactContext) ?: return
+        dispatcher.dispatchEvent(KeyboardWindowFocusEvent(UIManagerHelper.getSurfaceId(this), id))
     }
 
     override fun onDetachedFromWindow() {
@@ -53,7 +66,7 @@ internal class KeyboardInsetsView(private val reactContext: ThemedReactContext) 
             insets.isVisible(WindowInsetsCompat.Type.ime()),
         )
         if (overlap != lastOverlap && id != NO_ID) {
-            val dispatcher = UIManagerHelper.getEventDispatcherForReactTag(reactContext, id)
+            val dispatcher = UIManagerHelper.getEventDispatcher(reactContext)
             if (dispatcher != null) {
                 lastOverlap = overlap
                 dispatcher.dispatchEvent(KeyboardOverlapEvent(
@@ -63,6 +76,12 @@ internal class KeyboardInsetsView(private val reactContext: ThemedReactContext) 
         }
         return true
     }
+}
+
+private class KeyboardWindowFocusEvent(surfaceId: Int, viewId: Int) :
+    Event<KeyboardWindowFocusEvent>(surfaceId, viewId) {
+    override fun getEventName() = "topKeyboardWindowFocus"
+    override fun getEventData() = Arguments.createMap()
 }
 
 private class KeyboardOverlapEvent(surfaceId: Int, viewId: Int, private val overlap: Float) :
@@ -77,7 +96,10 @@ internal class KeyboardInsetsManager : SimpleViewManager<KeyboardInsetsView>() {
     override fun getName() = "LichkaKeyboardInsets"
     override fun createViewInstance(context: ThemedReactContext) = KeyboardInsetsView(context)
     override fun getExportedCustomDirectEventTypeConstants(): MutableMap<String, Any> =
-        mutableMapOf("topKeyboardOverlap" to mapOf("registrationName" to "onKeyboardOverlap"))
+        mutableMapOf(
+            "topKeyboardOverlap" to mapOf("registrationName" to "onKeyboardOverlap"),
+            "topKeyboardWindowFocus" to mapOf("registrationName" to "onKeyboardWindowFocus"),
+        )
 }
 
 class KeyboardInsetsPackage : ReactPackage {

@@ -7,9 +7,7 @@ import {
 import { useTheme } from '../config/ThemeProvider';
 import { fonts, radii, typography } from '../config/tokens';
 
-export type InputProps = Omit<TextInputProps, 'style'> & {
-  style?: TextInputProps['style'];
-};
+export type InputProps = TextInputProps & { ref?: React.Ref<TextInput> };
 
 export function Input({ placeholder, multiline, style, ...rest }: InputProps) {
   const { colors } = useTheme();

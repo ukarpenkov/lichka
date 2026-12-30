@@ -1,4 +1,4 @@
-import React, { useState, useCallback, useEffect } from 'react';
+import React, { useState, useCallback, useRef } from 'react';
 import { Modal, View, Pressable, TextInput, StyleSheet, ScrollView } from 'react-native';
 import { useTheme, useLocale, formatScheduledAt, formatInterval, getDefaultScheduleDate, radii, fonts } from '../../shared/config';
 import { Text, KeyboardAwareView } from '../../shared/ui';
@@ -17,29 +17,25 @@ type Props = {
 };
 
 export function MessageEditor({ visible, message, onSave, onClose }: Props) {
+  if (!visible || !message) return null;
+  return <EditorDialog key={message.id} message={message} onSave={onSave} onClose={onClose} />;
+}
+
+function EditorDialog({ message, onSave, onClose }: Pick<Props, 'onSave' | 'onClose'> & { message: Message }) {
   const { colors } = useTheme();
   const { t, locale } = useLocale();
 
-  const [body, setBody] = useState('');
-  const [scheduledAt, setScheduledAt] = useState<string | null>(null);
-  const [intervalMinutes, setIntervalMinutes] = useState<number | null>(null);
+  const inputRef = useRef<TextInput>(null);
+  const [body, setBody] = useState(message.body);
+  const [scheduledAt, setScheduledAt] = useState(message.scheduledAt);
+  const [intervalMinutes, setIntervalMinutes] = useState(message.intervalMinutes);
   const [pickerDate, setPickerDate] = useState<Date | null>(null);
   const [timeError, setTimeError] = useState(false);
   const [periodPickerVisible, setPeriodPickerVisible] = useState(false);
-  const canSave = Boolean(body.trim() || message?.payload);
-
-  useEffect(() => {
-    if (visible && message) {
-      setBody(message.body);
-      setScheduledAt(message.scheduledAt);
-      setIntervalMinutes(message.intervalMinutes);
-      setTimeError(false);
-      setPickerDate(null);
-    }
-  }, [visible, message]);
+  const canSave = Boolean(body.trim() || message.payload);
 
   const handleSave = useCallback(() => {
-    if (!message || !canSave) return;
+    if (!canSave) return;
 
     const fields: EditFields = {};
     if (body !== message.body) fields.body = body;
@@ -70,14 +66,12 @@ export function MessageEditor({ visible, message, onSave, onClose }: Props) {
     setPeriodPickerVisible(false);
   }, []);
 
-  if (!message) return null;
-
   const isScheduled = message.type === 'reminder' || message.type === 'alarm';
   const isPeriodic = message.type === 'periodic';
 
   return (
-    <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
-      <KeyboardAwareView style={styles.flex}>
+    <Modal transparent animationType="fade" onRequestClose={onClose}>
+      <KeyboardAwareView style={styles.flex} initialFocusRef={inputRef}>
         <Pressable style={[styles.backdrop, { backgroundColor: colors.scrim }]} onPress={onClose}>
           <Pressable
             style={[styles.card, { backgroundColor: colors.canvas }]}
@@ -88,6 +82,7 @@ export function MessageEditor({ visible, message, onSave, onClose }: Props) {
               </Text>
 
               <TextInput
+                ref={inputRef}
                 style={[
                   styles.input,
                   {
@@ -101,7 +96,6 @@ export function MessageEditor({ visible, message, onSave, onClose }: Props) {
                 maxLength={4000}
                 placeholder={t.messagePlaceholder}
                 placeholderTextColor={colors.mutedSoft}
-                autoFocus
               />
 
               {isScheduled && (

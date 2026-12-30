@@ -1,4 +1,8 @@
 <resources>
+    <string name="widget_scheduled_title">Programmé</string>
+    <string name="widget_scheduled_empty">Aucun message programmé</string>
+    <string name="widget_scheduled_untitled">Rappel</string>
+    <string name="widget_scheduled_description">Rappels et alarmes à venir</string>
     <string name="shortcut_write_saved_short">Écrire</string>
     <string name="shortcut_write_saved_long">Écrire dans Saved</string>
 </resources>

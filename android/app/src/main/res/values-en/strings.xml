@@ -1,4 +1,8 @@
 <resources>
+    <string name="widget_scheduled_title">Scheduled</string>
+    <string name="widget_scheduled_empty">No scheduled messages</string>
+    <string name="widget_scheduled_untitled">Reminder</string>
+    <string name="widget_scheduled_description">Upcoming reminders and alarms</string>
     <string name="shortcut_write_saved_short">Write</string>
     <string name="shortcut_write_saved_long">Write in Saved</string>
 </resources>

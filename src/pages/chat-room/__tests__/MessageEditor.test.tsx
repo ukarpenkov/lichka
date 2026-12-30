@@ -1,8 +1,10 @@
 import React from 'react';
 import { fireEvent, render } from '@testing-library/react-native';
+import { TextInput } from 'react-native';
 import type { Message } from '../../../entities/message';
 import { MessageEditor } from '../MessageEditor';
 
+jest.mock('../../../shared/ui/KeyboardInsetsNative', () => ({ InsetsProbe: 'KeyboardInsetsProbe' }));
 jest.mock('../../../widgets/datetime-picker', () => ({
   DateTimePicker: ({ visible, onConfirm }: { visible: boolean; onConfirm: (date: Date) => void }) => {
     const { Text } = require('react-native');
@@ -22,15 +24,48 @@ function openEditor(overrides: Partial<Message> = {}) {
   const onSave = jest.fn();
   const onClose = jest.fn();
   const screen = render(<MessageEditor visible message={message} onSave={onSave} onClose={onClose} />);
-  return { ...screen, onSave, onClose };
+  return { ...screen, message, onSave, onClose };
 }
 
 describe('MessageEditor', () => {
   beforeEach(() => {
+    jest.clearAllMocks();
     jest.useFakeTimers();
     jest.setSystemTime(new Date('2026-01-02T10:00:00.000Z'));
   });
   afterEach(() => jest.useRealTimers());
+
+  it('focuses the caption when the window gains focus and keeps the draft on refresh', () => {
+    const screen = openEditor({ type: 'image', payload: '{"uri":"media/images/picture.jpg"}' });
+    const input = screen.UNSAFE_getByType(TextInput);
+    expect(input.props.autoFocus).toBeFalsy();
+    expect(input.instance.focus).not.toHaveBeenCalled();
+
+    const probe = screen.getByTestId('keyboard-insets-probe', { includeHiddenElements: true });
+    fireEvent(probe, 'keyboardWindowFocus');
+    expect(input.instance.focus).toHaveBeenCalledTimes(1);
+    fireEvent.changeText(screen.getByDisplayValue('Milk'), 'Bread');
+    screen.rerender(
+      <MessageEditor visible message={{ ...screen.message }} onSave={screen.onSave} onClose={screen.onClose} />,
+    );
+    fireEvent(probe, 'keyboardWindowFocus');
+    expect(screen.getByDisplayValue('Bread')).toBeTruthy();
+    expect(input.instance.focus).toHaveBeenCalledTimes(1);
+  });
+
+  it('discards unsaved edits and focuses the original text again when reopened', () => {
+    const screen = openEditor();
+    const props = { message: screen.message, onSave: screen.onSave, onClose: screen.onClose };
+    fireEvent(screen.getByTestId('keyboard-insets-probe', { includeHiddenElements: true }), 'keyboardWindowFocus');
+    fireEvent.changeText(screen.getByDisplayValue('Milk'), 'Draft');
+    screen.rerender(<MessageEditor {...props} visible={false} />);
+    screen.rerender(<MessageEditor {...props} visible />);
+    expect(screen.getByDisplayValue('Milk')).toBeTruthy();
+    const focus = screen.UNSAFE_getByType(TextInput).instance.focus;
+    focus.mockClear();
+    fireEvent(screen.getByTestId('keyboard-insets-probe', { includeHiddenElements: true }), 'keyboardWindowFocus');
+    expect(focus).toHaveBeenCalledTimes(1);
+  });
 
   it.each(['', '  \n '])('prevents saving an empty text message (%j)', body => {
     const { getByDisplayValue, getByText, onSave, onClose } = openEditor();

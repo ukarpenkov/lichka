@@ -1,4 +1,8 @@
 <resources>
+    <string name="widget_scheduled_title">Geplant</string>
+    <string name="widget_scheduled_empty">Keine geplanten Nachrichten</string>
+    <string name="widget_scheduled_untitled">Erinnerung</string>
+    <string name="widget_scheduled_description">Anstehende Erinnerungen und Wecker</string>
     <string name="shortcut_write_saved_short">Schreiben</string>
     <string name="shortcut_write_saved_long">In Saved schreiben</string>
 </resources>

@@ -12,20 +12,20 @@ export function useEditMessage(): {
   saveEdit: (message: Message, fields: EditFields) => Message | null;
 } {
   const saveEdit = useCallback((message: Message, fields: EditFields): Message | null => {
-    cancelNotification(message.id);
-
+    // Keep the existing alarm intact if the database write fails.
     const updated = updateMessage(message.id, fields);
-    if (!updated) return null;
+    if (!updated || updated.type === 'simple' || updated.type === 'image') return updated;
 
-    if (
-      (updated.type === 'reminder' || updated.type === 'alarm') &&
-      updated.scheduledAt
-    ) {
-      scheduleNotification(updated);
-    } else if (
-      updated.type === 'periodic' &&
-      updated.intervalMinutes
-    ) {
+    // Android can have a snooze under the same ID while the chat still shows the original time.
+    if (updated.type !== 'periodic' && fields.scheduledAt === undefined) {
+      if (!updated.enabled || !updated.scheduledAt || Date.parse(updated.scheduledAt) <= Date.now()) {
+        return updated;
+      }
+    }
+
+    cancelNotification(updated.id);
+    const hasSchedule = updated.type === 'periodic' ? updated.intervalMinutes : updated.scheduledAt;
+    if (updated.enabled && hasSchedule) {
       scheduleNotification(updated);
     }
 

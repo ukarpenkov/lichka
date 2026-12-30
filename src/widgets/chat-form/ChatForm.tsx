@@ -8,6 +8,7 @@ import {
   ScrollView,
   Keyboard,
   ActivityIndicator,
+  type TextInput,
 } from 'react-native';
 import { launchImageLibrary } from 'react-native-image-picker';
 import RNFS from 'react-native-fs';
@@ -92,16 +93,27 @@ async function loadPickedImageBytes(uri: string, pickerBase64?: string): Promise
   throw new Error(`Could not load picked image (${uri}). ${errors.join(' | ')}`);
 }
 
-export function ChatForm({ visible, onClose, onSaved, editChat }: ChatFormProps) {
+export function ChatForm({ visible, ...props }: ChatFormProps) {
+  if (!visible) return null;
+  // A background refresh returns a new chat object. Keep the draft until close or a different chat.
+  return <ChatFormDialog key={props.editChat?.id} {...props} />;
+}
+
+function ChatFormDialog({ onClose, onSaved, editChat }: Omit<ChatFormProps, 'visible'>) {
   const { text, background } = useTheme();
   const { t } = useLocale();
 
-  const isPickingImage = useRef(false);
+  const titleRef = useRef<TextInput>(null);
+  const avatarPath = editChat?.avatarPath;
 
-  const [title, setTitle] = useState('');
+  const [title, setTitle] = useState(editChat?.title ?? '');
   const [avatarUri, setAvatarUri] = useState<string | null>(null);
   const [pendingPngBase64, setPendingPngBase64] = useState<string | null>(null);
-  const [iconAvatar, setIconAvatar] = useState<string | null>(null);
+  const [iconAvatar, setIconAvatar] = useState(() => {
+    if (!avatarPath) return null;
+    const isLegacyEmoji = !avatarPath.includes('/') && !avatarPath.includes('\\') && !avatarPath.startsWith('file:');
+    return isChatIconAvatar(avatarPath) || isLegacyEmoji ? avatarPath : null;
+  });
   const [showIconPicker, setShowIconPicker] = useState(false);
   const [saving, setSaving] = useState(false);
   const [processingAvatar, setProcessingAvatar] = useState(false);
@@ -110,35 +122,8 @@ export function ChatForm({ visible, onClose, onSaved, editChat }: ChatFormProps)
   const isEdit = !!editChat;
   const canSave = title.trim().length > 0;
 
-  useEffect(() => {
-    if (visible) {
-      if (editChat) {
-        setTitle(editChat.title);
-        const path = editChat.avatarPath;
-        if (path && (isChatIconAvatar(path) || (!path.includes('/') && !path.includes('\\') && !path.startsWith('file:')))) {
-          setAvatarUri(null);
-          setPendingPngBase64(null);
-          setIconAvatar(path);
-        } else {
-          setAvatarUri(null);
-          setPendingPngBase64(null);
-          setIconAvatar(null);
-        }
-      } else {
-        setTitle('');
-        setAvatarUri(null);
-        setPendingPngBase64(null);
-        setIconAvatar(null);
-      }
-      setShowIconPicker(false);
-      setProcessingAvatar(false);
-    }
-  }, [visible, editChat]);
-
   // Live-tint: pending mask, or existing PNG on disk when editing
   useEffect(() => {
-    if (!visible) return;
-
     if (pendingPngBase64) {
       try {
         const painted = recolorThemePixelAvatarFromBase64(pendingPngBase64, {
@@ -152,7 +137,7 @@ export function ChatForm({ visible, onClose, onSaved, editChat }: ChatFormProps)
       return;
     }
 
-    const path = editChat?.avatarPath;
+    const path = avatarPath;
     if (path && isThemePixelFileAvatar(path) && !iconAvatar) {
       let alive = true;
       getThemeTintedAvatarDataUri(path, { background, text })
@@ -170,7 +155,7 @@ export function ChatForm({ visible, onClose, onSaved, editChat }: ChatFormProps)
     if (path && !iconAvatar && (path.includes('/') || path.startsWith('file:'))) {
       setAvatarUri(`file://${resolveMediaPath(path)}`);
     }
-  }, [visible, pendingPngBase64, editChat, iconAvatar, background, text]);
+  }, [pendingPngBase64, avatarPath, iconAvatar, background, text]);
 
   const applyPixelAvatar = useCallback(
     async (uri: string, pickerBase64?: string) => {
@@ -202,7 +187,6 @@ export function ChatForm({ visible, onClose, onSaved, editChat }: ChatFormProps)
 
   const handlePickImage = useCallback(() => {
     Keyboard.dismiss();
-    isPickingImage.current = true;
     launchImageLibrary(
       {
         mediaType: 'photo',
@@ -214,7 +198,6 @@ export function ChatForm({ visible, onClose, onSaved, editChat }: ChatFormProps)
         assetRepresentationMode: 'compatible',
       },
       (response) => {
-        isPickingImage.current = false;
         if (response.didCancel || response.errorCode) {
           if (response.errorCode) {
             setDialog({ title: t.error, message: response.errorMessage || t.photoPickError, buttons: [{ text: t.done }] });
@@ -250,23 +233,17 @@ export function ChatForm({ visible, onClose, onSaved, editChat }: ChatFormProps)
     setSaving(true);
 
     try {
-      let avatarPath: string | null = editChat?.avatarPath ?? null;
       const chatId = editChat?.id || generateId();
-
-      if (pendingPngBase64) {
-        avatarPath = await saveAvatarPng(pendingPngBase64, chatId);
-      } else if (iconAvatar) {
-        avatarPath = iconAvatar;
-      } else if (editChat) {
-        avatarPath = editChat.avatarPath;
-      }
+      const savedAvatar = pendingPngBase64
+        ? await saveAvatarPng(pendingPngBase64, chatId)
+        : iconAvatar ?? avatarPath ?? null;
 
       if (isEdit && editChat) {
-        updateChat(editChat.id, { title: title.trim(), avatarPath });
+        updateChat(editChat.id, { title: title.trim(), avatarPath: savedAvatar });
       } else if (pendingPngBase64) {
-        createChat(title.trim(), avatarPath, { id: chatId });
+        createChat(title.trim(), savedAvatar, { id: chatId });
       } else {
-        createChat(title.trim(), avatarPath);
+        createChat(title.trim(), savedAvatar);
       }
 
       onSaved();
@@ -277,7 +254,7 @@ export function ChatForm({ visible, onClose, onSaved, editChat }: ChatFormProps)
     } finally {
       setSaving(false);
     }
-  }, [canSave, saving, processingAvatar, title, pendingPngBase64, iconAvatar, editChat, isEdit, onSaved, onClose, t, setDialog]);
+  }, [canSave, saving, processingAvatar, title, pendingPngBase64, iconAvatar, avatarPath, editChat, isEdit, onSaved, onClose, t, setDialog]);
 
   const avatarContent = () => {
     if (processingAvatar) {
@@ -320,12 +297,8 @@ export function ChatForm({ visible, onClose, onSaved, editChat }: ChatFormProps)
   };
 
   return (
-    <Modal
-      visible={visible}
-      transparent
-      animationType="slide"
-      onRequestClose={onClose}>
-      <KeyboardAwareView style={styles.modalOverlay}>
+    <Modal transparent animationType="slide" onRequestClose={onClose}>
+      <KeyboardAwareView style={styles.modalOverlay} initialFocusRef={titleRef}>
         <Pressable style={styles.modalBackdrop} onPress={onClose} />
         <View style={[styles.sheetContent, { backgroundColor: background }, showIconPicker && styles.sheetContentExpanded]}>
           {showIconPicker ? (
@@ -366,10 +339,10 @@ export function ChatForm({ visible, onClose, onSaved, editChat }: ChatFormProps)
                 </View>
 
                 <Input
+                  ref={titleRef}
                   placeholder={t.chatNamePlaceholder}
                   value={title}
                   onChangeText={setTitle}
-                  autoFocus={!isEdit}
                 />
 
               </ScrollView>

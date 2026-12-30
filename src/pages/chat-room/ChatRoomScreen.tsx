@@ -200,7 +200,7 @@ export function ChatRoomScreen() {
 
   const scrollHandler = useAnimatedScrollHandler({
     onScroll: (event) => {
-      runOnJS(logGap)('scroll', { offset: event.contentOffset.y });
+      if (GAP_DEBUG) runOnJS(logGap)('scroll', { offset: event.contentOffset.y });
       runOnJS(updateHistoryEdges)(
         event.contentOffset.y,
         event.contentSize.height,
@@ -228,7 +228,10 @@ export function ChatRoomScreen() {
     setAtBottom(true);
   }, []);
 
-  const schedulePinInvertedHistoryToTail = useCallback(() => {
+  const keepHistoryAtBottom = useCallback(() => {
+    // The editor's keyboard also fires these events while reading an older message.
+    const { contentHeight, layoutHeight } = historyMetricsRef.current;
+    if (!isInvertedListAtVisualBottom(historyOffsetRef.current, contentHeight, layoutHeight)) return;
     requestAnimationFrame(() => {
       pinInvertedHistoryToTail();
       setTimeout(() => pinInvertedHistoryToTail(), 50);
@@ -414,32 +417,24 @@ export function ChatRoomScreen() {
     const showSub = Keyboard.addListener('keyboardDidShow', (e) => {
       setKeyboardOpen(true);
       entryPeekResetRef.current?.();
-      schedulePinInvertedHistoryToTail();
+      keepHistoryAtBottom();
       logGap('keyboardDidShow', {
         kbHeight: e.endCoordinates.height,
         tabBarHeight,
       });
-      setTimeout(() => measureGap('kb-show+250ms'), 250);
+      if (GAP_DEBUG) setTimeout(() => measureGap('kb-show+250ms'), 250);
     });
     const hideSub = Keyboard.addListener('keyboardDidHide', () => {
       setKeyboardOpen(false);
       entryPeekResetRef.current?.();
-      const wasAtBottom = isInvertedListAtVisualBottom(
-        historyOffsetRef.current,
-        historyMetricsRef.current.contentHeight,
-        historyMetricsRef.current.layoutHeight,
-      );
-      logGap('keyboardDidHide', { wasAtBottom });
-      if (wasAtBottom) {
-        schedulePinInvertedHistoryToTail();
-      }
-      setTimeout(() => measureGap('kb-hide+250ms'), 250);
+      keepHistoryAtBottom();
+      if (GAP_DEBUG) setTimeout(() => measureGap('kb-hide+250ms'), 250);
     });
     return () => {
       showSub.remove();
       hideSub.remove();
     };
-  }, [tabBarHeight, schedulePinInvertedHistoryToTail, measureGap]);
+  }, [tabBarHeight, keepHistoryAtBottom, measureGap]);
 
   useEffect(() => {
     scrolledToMessageRef.current = null;
@@ -632,29 +627,18 @@ export function ChatRoomScreen() {
 
   const handleEditMessage = useCallback(() => {
     if (!menuMessage) return;
-    const pending = menuMessage;
-    setMenuMessage(null);
-    // Wait for MessageContextMenu Modal to dismiss before opening MessageEditor
-    setTimeout(() => {
-      if (isPeriodicDisplayId(pending.id)) {
-        const templateId = extractTemplateId(pending.id);
-        const template = getMessageById(templateId);
-        if (template) {
-          setEditMessage(template);
-        }
-      } else {
-        setEditMessage(pending);
-      }
-    }, 300);
+    setEditMessage(isPeriodicDisplayId(menuMessage.id)
+      ? getMessageById(extractTemplateId(menuMessage.id))
+      : menuMessage);
   }, [menuMessage]);
 
   const handleSaveEdit = useCallback(
     (fields: EditFields) => {
       if (!editMessage) return;
-      saveEdit(editMessage, fields);
+      const updated = saveEdit(editMessage, fields);
       setEditMessage(null);
       loadData();
-      loadFuture();
+      if (editMessage.enabled || updated?.enabled) loadFuture();
     },
     [editMessage, saveEdit, loadData, loadFuture],
   );
@@ -941,7 +925,7 @@ export function ChatRoomScreen() {
                           layoutHeight: h,
                           wasAtBottom,
                         });
-                        setTimeout(() => measureGap('list-onLayout+0ms'), 0);
+                        if (GAP_DEBUG) setTimeout(() => measureGap('list-onLayout+0ms'), 0);
                       }}
                       onScrollToIndexFailed={(info: any) => {
                         setTimeout(() => {
